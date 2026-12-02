@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "character_id",
+    "event",
+    "preconditions",
+    "emotion",
+    "animation_hint",
+    "policy",
+    "business_effect",
+    "fallback",
+    "respect_fsm",
+    "respect_dnd",
+    "execution_policy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "character_id": {
+      "enum": [
+        "xiaobai",
+        "xiaojimao"
+      ]
+    },
+    "event": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preconditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "emotion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "animation_hint": {
+      "enum": [
+        "idle",
+        "happy",
+        "pet",
+        "chin",
+        "pickup",
+        "spin",
+        "hop",
+        "sleep",
+        "deep",
+        "walk",
+        "chase",
+        "scared",
+        "nervous",
+        "relax",
+        "groom",
+        "eat",
+        "paper",
+        "work",
+        "peek",
+        "play",
+        "hide"
+      ]
+    },
+    "policy": {
+      "enum": [
+        "local_fsm",
+        "user_requested",
+        "observed_result",
+        "no_action",
+        "optional_local"
+      ]
+    },
+    "business_effect": {
+      "enum": [
+        "none",
+        "already_executed_do_not_repeat",
+        "authorized_tool_only"
+      ]
+    },
+    "fallback": {
+      "const": "idle"
+    },
+    "respect_fsm": {
+      "const": true
+    },
+    "respect_dnd": {
+      "const": true
+    },
+    "execution_policy": {
+      "const": "illustrative_only"
+    }
+  }
+}

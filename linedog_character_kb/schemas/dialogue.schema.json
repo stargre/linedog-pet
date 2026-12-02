@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "character_id",
+    "category",
+    "messages",
+    "origin",
+    "split",
+    "execution_policy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "character_id": {
+      "enum": [
+        "xiaobai",
+        "xiaojimao",
+        "duo"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "origin": {
+      "const": "original_synthetic"
+    },
+    "split": {
+      "const": "examples"
+    },
+    "execution_policy": {
+      "const": "illustrative_only"
+    },
+    "animation_hint": {
+      "type": "string"
+    }
+  }
+}

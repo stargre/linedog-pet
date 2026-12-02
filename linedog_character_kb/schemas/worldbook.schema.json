@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "world_id",
+    "entries",
+    "relationships",
+    "retrieval"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "scope",
+          "keys",
+          "content",
+          "source_ids",
+          "always_include",
+          "origin",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "enum": [
+              "ip_fact",
+              "secondary_report",
+              "project_fact",
+              "app_extension",
+              "runtime_policy"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "always_include": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

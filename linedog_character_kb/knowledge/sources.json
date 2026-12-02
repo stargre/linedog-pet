@@ -1,0 +1,65 @@
+[
+  {
+    "id": "S01",
+    "title": "IP授权运营方角色介绍",
+    "publisher": "厦门起重集文化传媒",
+    "url": "https://www.qizhongjicn.cn/roshow.php?id=982",
+    "source_type": "licensing_partner",
+    "verified_on": "2026-12-02",
+    "scope": "小白的品种、直率性格、表达亲近及友善。"
+  },
+  {
+    "id": "S02",
+    "title": "日本授权产品新闻稿",
+    "publisher": "FuRyu",
+    "url": "https://www.furyu.jp/news/2026/09/maltese/",
+    "source_type": "licensed_partner",
+    "verified_on": "2026-12-02",
+    "scope": "Moonlab Studio、小白的白毛和个性、Retriever朋友关系、OGU同世界观小镇。"
+  },
+  {
+    "id": "S03",
+    "title": "角色介绍与关系综述",
+    "publisher": "Marie Claire 台湾",
+    "url": "https://www.marieclaire.com.tw/lifestyle/news/88371",
+    "source_type": "secondary",
+    "verified_on": "2026-12-02",
+    "scope": "小白、小金毛的品种与性格；好友关系及贴图名称的解释。"
+  },
+  {
+    "id": "S04",
+    "title": "官方账号导航",
+    "publisher": "Moonlab Studio",
+    "url": "https://linktr.ee/moonlab_studio",
+    "source_type": "creator_channel",
+    "verified_on": "2026-12-02",
+    "scope": "官方账号导航及产品入口。"
+  },
+  {
+    "id": "S05",
+    "title": "官方账号公开文案",
+    "publisher": "线条小狗Maltese",
+    "url": "https://www.sina.cn/media/7776232700",
+    "source_type": "creator_channel",
+    "verified_on": "2026-12-02",
+    "scope": "四季、海边、日常及续集出版信息；不据此重建完整故事。"
+  },
+  {
+    "id": "S06",
+    "title": "《亲爱的小狗》书目与内容简介",
+    "publisher": "成都图书馆",
+    "url": "https://opac.cdclib.cn/opac/book/1004923029?flag=printer&view=simple",
+    "source_type": "bibliographic",
+    "verified_on": "2026-12-02",
+    "scope": "ISBN 9787559682390，2025年，38篇漫画；四季、冒险、朋友主题。"
+  },
+  {
+    "id": "S07",
+    "title": "LineDogPet参考代码",
+    "publisher": "stargre/linedog-pet",
+    "url": "https://github.com/stargre/linedog-pet/tree/95dcf0dacec06dc6d1dca0f6ef10e9525cc33231",
+    "source_type": "project_source",
+    "verified_on": "2026-12-02",
+    "scope": "ai.py、agent.py、assets.py、tools.py；现有角色ID与动作、工具接口。"
+  }
+]

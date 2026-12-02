@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "reference_commit": "95dcf0dacec06dc6d1dca0f6ef10e9525cc33231",
+  "available_action_keys_reference": [
+    "idle",
+    "happy",
+    "pet",
+    "chin",
+    "pickup",
+    "spin",
+    "hop",
+    "sleep",
+    "deep",
+    "walk",
+    "chase",
+    "scared",
+    "nervous",
+    "relax",
+    "groom",
+    "eat",
+    "paper",
+    "work",
+    "peek",
+    "play",
+    "hide"
+  ],
+  "rules": [
+    "动画key不是工具名，不直接调用函数。",
+    "由本地动作资源目录与FSM验证，缺失时优先使用同角色安全回退，不能借小白素材冒充小鸡毛。",
+    "idle表示建议无额外动作，不强行中断当前行为。",
+    "observed_result只表现已完成事件，绝不再次执行工具。",
+    "全屏、免打扰、用户操作优先；同一逻辑事件只执行一次副作用。"
+  ],
+  "emotion_preferences": {
+    "xiaobai": {
+      "happy": [
+        "happy",
+        "hop"
+      ],
+      "excited": [
+        "hop",
+        "happy"
+      ],
+      "concerned": [
+        "relax",
+        "idle"
+      ],
+      "sleepy": [
+        "sleep",
+        "relax"
+      ],
+      "neutral": [
+        "idle"
+      ]
+    },
+    "xiaojimao": {
+      "happy": [
+        "happy",
+        "relax"
+      ],
+      "excited": [
+        "happy",
+        "hop"
+      ],
+      "concerned": [
+        "relax",
+        "idle"
+      ],
+      "sleepy": [
+        "sleep",
+        "relax"
+      ],
+      "neutral": [
+        "idle"
+      ]
+    }
+  },
+  "known_tools_reference": [
+    "say",
+    "move",
+    "set_size",
+    "sleep",
+    "wake",
+    "play",
+    "feed",
+    "set_visible",
+    "get_status",
+    "get_environment",
+    "remember",
+    "recall",
+    "open_panel"
+  ],
+  "future_tools_policy": "专注、任务、家园、探索工具必须运行时发现，不假定存在。"
+}

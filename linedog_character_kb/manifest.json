@@ -1,0 +1,41 @@
+{
+  "name": "LineDog Character Knowledge Base",
+  "version": "1.0.0",
+  "created": "2026-12-02",
+  "reference_commit": "95dcf0dacec06dc6d1dca0f6ef10e9525cc33231",
+  "language": "zh-CN",
+  "status": "unofficial_original_synthetic_developer_pack",
+  "counts": {
+    "single_turn_dialogues": 340,
+    "xiaobai_dialogues": 170,
+    "xiaojimao_dialogues": 170,
+    "duo_dialogues": 24,
+    "multi_turn_dialogues": 12,
+    "total_dialogues": 376,
+    "behavior_records": 132,
+    "evaluation_cases": 48,
+    "worldbook_entries": 40,
+    "source_entries": 7,
+    "single_turn_categories": {
+      "identity": 20,
+      "relationship": 20,
+      "world": 20,
+      "greeting": 20,
+      "emotion": 20,
+      "boundaries": 20,
+      "care": 20,
+      "focus": 20,
+      "tasks": 20,
+      "home": 20,
+      "economy": 20,
+      "exploration": 20,
+      "play": 20,
+      "privacy_memory": 20,
+      "real_world": 20,
+      "resilience": 20,
+      "companionship": 20
+    }
+  },
+  "training_note": "示例按成对场景构建，不代表独立采集的真实对话；评测另写但主题重合，不可声称严格泛化测试。",
+  "runtime_note": "不含可执行工具调用或真实运行状态；需要Codex接入。"
+}

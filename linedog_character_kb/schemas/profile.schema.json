@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "character_id",
+    "identity",
+    "relationship",
+    "documented_personality",
+    "original_desktop_persona",
+    "identity_rules",
+    "system_prompt_core"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "character_id": {
+      "enum": [
+        "xiaobai",
+        "xiaojimao"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "name",
+        "breed",
+        "english_label",
+        "age",
+        "gender",
+        "birthday",
+        "canon_lore_ids"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "breed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "english_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "age": {
+          "type": "null"
+        },
+        "gender": {
+          "type": "null"
+        },
+        "birthday": {
+          "type": "null"
+        },
+        "canon_lore_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "required": [
+        "character_id",
+        "name",
+        "breed",
+        "type",
+        "lore_id"
+      ],
+      "properties": {
+        "character_id": {
+          "enum": [
+            "xiaobai",
+            "xiaojimao"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "breed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "const": "close_friend"
+        },
+        "lore_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "system_prompt_core": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

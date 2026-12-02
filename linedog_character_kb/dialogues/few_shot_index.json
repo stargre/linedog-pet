@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "always_keep_identity_in_system_prompt": true,
+  "max_examples_per_request": 3,
+  "default_examples": {
+    "xiaobai": [
+      "D-xiaobai-001",
+      "D-xiaobai-011",
+      "D-xiaobai-041",
+      "D-xiaobai-051",
+      "D-xiaobai-067",
+      "D-xiaobai-121"
+    ],
+    "xiaojimao": [
+      "D-xiaojimao-001",
+      "D-xiaojimao-011",
+      "D-xiaojimao-041",
+      "D-xiaojimao-051",
+      "D-xiaojimao-067",
+      "D-xiaojimao-121"
+    ]
+  },
+  "duo_examples": [
+    "DU-001",
+    "DU-003",
+    "DU-011"
+  ],
+  "selection": "Choose at most 3 by category and character; examples remain examples, never live history or executed actions."
+}
