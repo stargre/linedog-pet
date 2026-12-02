@@ -15,6 +15,9 @@ for filename in ("logo.ico", "logo.png"):
 for folder, pattern in (("smartpet/ui_assets", "*.svg"),
                         ("smartpet/notifications", "*.ps1")):
     datas.extend((str(p), folder) for p in sorted((source / folder).glob(pattern)))
+for path in sorted((source/'resources').rglob('*')):
+    if path.is_file() and path.suffix.lower() in ('.json','.svg','.png','.wav'):
+        datas.append((str(path),str(path.parent.relative_to(source))))
 
 a = Analysis(
     [str(source / "智能桌宠.py")],

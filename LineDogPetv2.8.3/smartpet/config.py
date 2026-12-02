@@ -19,7 +19,7 @@ if getattr(sys, "frozen", False):
 else:
     EXE_DIR = APP_DIR
 CONFIG_NAME = "config.json"
-APP_VERSION = "3.2.0"
+APP_VERSION = "4.0.0"
 APP_NAME = "LineDogPet"
 APP_CN_NAME = "线条小狗狗桌宠"
 # 原作者署名（Apache-2.0 要求保留）；二次开发者请在此追加自己的信息
@@ -56,6 +56,8 @@ def parse_version_tag(tag):
 FPS_PRESETS = {"smooth": 100, "balanced": 80, "normal": 60, "saver": 45}
 
 DEFAULT_CONFIG = {
+    "focus_quiet": True,
+    "focus_distraction": False,
     "focus_growth": {},
     "app_notifications": {},
     # —— 形象 / 显示 ——

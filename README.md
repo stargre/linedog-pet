@@ -2,8 +2,9 @@
 
 # LineDogPet
 当前电脑路径为 D:\deepseek-harness\items\LineDogPet。
-当前版本 **V3.2 专注陪伴与喂食成长**：右键小狗或托盘 → **专注与成长…**，开启专注计时，与小狗一起获得经验和零食。
-支持暂停/继续、5 分钟休息、完成记录、等级和亲密度；详细规则见 [专注与成长](docs/FOCUS_GROWTH.md)。
+当前版本 **V4.0 — AI Desktop Pet & Virtual Home**：右键小狗或托盘 → **小狗生活中心…**。离线完成任务、专注、爪爪币、商店、独立成长、家园布置、A* 移动与世界探索。
+包含倒计时、正计时、循环番茄钟、任务关联、五张可漫游地图、家具互动、专注派遣、宝箱、装扮、收藏与目标奖励。使用方式、架构及实际限制见 [V4.0 交付说明](docs/LIFE_ARCHITECTURE.md) 和 [测试报告](docs/V4_TEST_REPORT.md)。
+本次构建保存在 `dist-v4/LineDogPet.exe`，需要与旁边 `_internal` 文件夹一起保留；不会替换当前正在使用的旧 EXE，也没有改动正式用户存档。
 支持 EXE：已有产物时双击 `dist/LineDogPet.exe`，保留旁边的 `_internal` 依赖文件夹；自行构建可双击 `build_exe.bat`，见 [打包说明](DEPLOY.md#windows-exe)。
 保留 V3.1 本机应用消息提醒，已移除双人空间、配对、服务器连接与远程 Agent 工具。
 可识别 QQ、TIM、微信等选定应用的通知、未读变化和请求注意信号，只通过小狗原有气泡提醒。

@@ -2,9 +2,13 @@
 """测试公共引导：把 LineDogPetv2.8.3 加进 sys.path，并给 Qt 用 offscreen。"""
 import os
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_ROOT = os.path.join(ROOT, "LineDogPetv2.8.3")
+TEST_ROOT = os.path.join(ROOT, '.test-artifacts')
+os.makedirs(TEST_ROOT,exist_ok=True)
+tempfile.tempdir = TEST_ROOT
 
 if APP_ROOT not in sys.path:
     sys.path.insert(0, APP_ROOT)

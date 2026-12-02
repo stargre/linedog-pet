@@ -91,15 +91,18 @@ def _compare_version(a, b):
 
 
 class HotkeyFilter(QAbstractNativeEventFilter):
-    def __init__(self, cb):
+    def __init__(self, cb, lock_cb=None):
         super().__init__()
         self.cb = cb
+        self.lock_cb = lock_cb
 
     def nativeEventFilter(self, eventType, message):
         if eventType == b"windows_generic_MSG":
             try:
                 from ctypes import wintypes
                 msg = wintypes.MSG.from_address(int(message))
+                if msg.message == 0x02B1 and int(msg.wParam) == 7 and self.lock_cb:
+                    self.lock_cb()
                 if msg.message == winapi.WM_HOTKEY and int(msg.wParam) == HOTKEY_ID:
                     self.cb()
                     return True, 0
@@ -125,6 +128,9 @@ class PetApp(QObject):
             self.cfg["character"] = "xiaobai"
         self.sound = SoundManager(enabled=self.cfg.get("sound_on", True))
         self.pet = PetWidget(self.assets, self.sound, self.cfg)
+        from .life.service import LifeService
+        self.life = LifeService(self.cfg)
+        self.life_center = None
         self.pet.open_chat.connect(self.open_chat)
         # 鼠标跟随宠（鼠标皮肤）：置顶+穿透的小狗贴着光标走
         self.cursor_pet = CursorPet(self.assets, self.cfg)
@@ -317,6 +323,8 @@ class PetApp(QObject):
         menu.addAction(act_settings)
         menu.addAction("应用消息提醒…", self.notifications.open)
         menu.addAction("专注与成长…", self.focus.open)
+        menu.addAction("小狗生活中心…", self.open_life)
+        menu.addAction("我的家园…", lambda:self.open_life('home'))
         menu.addAction(act_status)
         menu.addSeparator()
 
@@ -427,13 +435,16 @@ class PetApp(QObject):
         self.pet.show_bubble("汪！今天也要加油呀~", 3200)
 
     # ---------------- v1.3.0 功能辅助 ----------------
-    def _pet_say(self, text):
+    def _pet_say(self, text, force=False):
+        if not force and hasattr(self,'focus') and self.focus.model.focusing and self.cfg.get('focus_quiet',True):
+            return
         if self.pet.isVisible() and text:
             self.pet.show_bubble(text, 3500)
 
     def _record_diary(self, kind, mood=None, energy=None):
         """日记/里程碑统一埋点：同类事件当日只记一次，首次事件只存一次。"""
         diary_mod.record(kind, mood, energy)
+        self.life.record_interaction(kind)
         # 同步喂给感知流 / 长期记忆（失败不影响主流程）
         try:
             cn = {"feed": "喂食", "play": "陪玩", "chase": "追球", "hide": "躲猫猫",
@@ -463,6 +474,7 @@ class PetApp(QObject):
                     QSystemTrayIcon.MessageIcon.Information, 6000)
 
     def _pet_go_sleep(self):
+        if self.focus.model.focusing:return
         if self.pet.is_free():
             self.pet.go_sleep(deep=False)
 
@@ -487,6 +499,8 @@ class PetApp(QObject):
         menu.addAction("AI 对话…", self.open_chat)
         menu.addAction("应用消息提醒…", self.notifications.open)
         menu.addAction("专注与成长…", self.focus.open)
+        menu.addAction("小狗生活中心…", self.open_life)
+        menu.addAction("我的家园…", lambda:self.open_life('home'))
         menu.addSeparator()
         menu.addAction("喂食", self.feed)
         menu.addAction("玩耍", self.play)
@@ -781,6 +795,7 @@ class PetApp(QObject):
             self.pet.night = False
 
         if self._tick_count % 30 == 0:
+            self.life.decay_needs(30)
             self.save()
         self._maybe_roam()
         self._maybe_drop_tick()
@@ -929,7 +944,7 @@ class PetApp(QObject):
         # 4) 前台窗口：写代码安静陪伴（浏览器偷看已移除）
         if self.focus.model.focusing:
             if not self._fs:
-                self.pet.set_companion("code")
+                self.focus.sync_companion()
         elif sense_on and self.cfg.get("sense_window") and fg and not self._fs \
                 and self._sleep_level == 0:
             kind = self._classify(fg)
@@ -1143,6 +1158,7 @@ class PetApp(QObject):
 
     # ---------------- 剪贴板 ----------------
     def _on_clipboard(self):
+        if self.focus.model.focusing and self.cfg.get('focus_quiet',True):return
         # v1.3.0 截图联动：剪贴板出现新图像时弹缩略气泡
         if self.cfg.get("shot_enabled"):
             try:
@@ -1185,14 +1201,18 @@ class PetApp(QObject):
         self.pet.show_bubble(msg, 4200)
 
     # ---------------- 喂养 / 游戏 ----------------
+    def open_life(self, page='dashboard'):
+        from .life.ui import LifeCenter
+        if not isinstance(page,str):page='dashboard'
+        if self.life_center is None:self.life_center=LifeCenter(self)
+        self.life_center.navigate(page)
+        self.life_center.show();self.life_center.raise_();self.life_center.activateWindow()
+
     def feed(self):
-        grew = self.focus.model.feed()
+        # The original free feed stays free and never mints growth XP.
         self.cfg["energy"] = min(100.0, self.cfg["energy"] + 35)
         self.cfg["mood"] = min(100.0, self.cfg["mood"] + 8)
         self.pet.feed()
-        if grew:
-            self.pet.show_bubble(f"零食好香！经验 +15，亲密度 +3 · Lv.{self.focus.model.level}")
-            self.save()
         self.focus.changed.emit()
         self._save_timer.start()
 
@@ -1287,7 +1307,7 @@ class PetApp(QObject):
 
     def _refresh_open_panel_themes(self):
         from .panels import apply_theme
-        for panel in (self.chat,self.status_dlg,self.notifications.window,self.focus.window):
+        for panel in (self.chat,self.status_dlg,self.notifications.window,self.focus.window,self.life_center):
             if panel is not None:
                 if hasattr(panel,"refresh_theme"):
                     panel.refresh_theme()
@@ -1716,6 +1736,8 @@ class PetApp(QObject):
     # ---------------- 持久化 / 退出 ----------------
     def save(self):
         try:
+            self.life.bind_pet()
+            self.life.sync_pet()
             self.cfg["pos"] = [int(self.pet.x()), int(self.pet.y())]
             self.cfg["mood"] = round(float(self.cfg["mood"]), 2)
             self.cfg["energy"] = round(float(self.cfg["energy"]), 2)
@@ -1724,9 +1746,20 @@ class PetApp(QObject):
             pass
 
     def quit_app(self):
+        if getattr(self,'_quitting',False):return
+        self._quitting=True
+        if self.life_center is not None:self.life_center.close()
         self.focus.close()
         self.notifications.close()
         self.save()
+        self.life.close()
+        for timer in self.findChildren(QTimer):timer.stop()
+        for timer in self.pet.findChildren(QTimer):timer.stop()
+        if self.pet.movie:self.pet.movie.stop()
+        for name in ('observe','music','night','prank','fx'):
+            component=getattr(self,name,None)
+            if component and hasattr(component,'set_enabled'):component.set_enabled(False)
+        self.pet.hide();self.fx_layer.hide();self.paw_canvas.hide()
         self._save_chat()
         try:
             self.agent.cancel()
@@ -1785,8 +1818,14 @@ def main():
         QTimer.singleShot(600,pet_app.notifications.open)
 
     # 全局快捷键消息
-    hotfilter = HotkeyFilter(pet_app.toggle_pet)
+    hotfilter = HotkeyFilter(pet_app.toggle_pet,lambda:pet_app.focus._event(pet_app.focus.model.pause()))
     app.installNativeEventFilter(hotfilter)
+    if winapi.IS_WINDOWS:
+        import ctypes
+        from ctypes import wintypes
+        register=ctypes.windll.wtsapi32.WTSRegisterSessionNotification
+        register.argtypes=[wintypes.HWND,wintypes.DWORD]
+        register(int(pet_app.pet.winId()),0)
 
     # 托盘菜单存在即保活
     sys.exit(app.exec())

@@ -1,0 +1,74 @@
+[
+  {
+    "scene_id": "0",
+    "name": "学习",
+    "icon": "●",
+    "color": "#d9b5a0",
+    "minutes": 25,
+    "noise": "off",
+    "behavior": "work"
+  },
+  {
+    "scene_id": "1",
+    "name": "工作",
+    "icon": "●",
+    "color": "#9fbca9",
+    "minutes": 25,
+    "noise": "off",
+    "behavior": "work"
+  },
+  {
+    "scene_id": "2",
+    "name": "科研",
+    "icon": "●",
+    "color": "#e9c77d",
+    "minutes": 25,
+    "noise": "off",
+    "behavior": "work"
+  },
+  {
+    "scene_id": "3",
+    "name": "编程",
+    "icon": "●",
+    "color": "#aebed5",
+    "minutes": 25,
+    "noise": "off",
+    "behavior": "work"
+  },
+  {
+    "scene_id": "4",
+    "name": "阅读",
+    "icon": "●",
+    "color": "#d6a6b2",
+    "minutes": 25,
+    "noise": "off",
+    "behavior": "work"
+  },
+  {
+    "scene_id": "5",
+    "name": "写作",
+    "icon": "●",
+    "color": "#d9b5a0",
+    "minutes": 25,
+    "noise": "off",
+    "behavior": "work"
+  },
+  {
+    "scene_id": "6",
+    "name": "运动",
+    "icon": "●",
+    "color": "#9fbca9",
+    "minutes": 25,
+    "noise": "off",
+    "behavior": "work"
+  },
+  {
+    "scene_id": "7",
+    "name": "其他",
+    "icon": "●",
+    "color": "#e9c77d",
+    "minutes": 25,
+    "noise": "off",
+    "behavior": "work"
+  }
+]

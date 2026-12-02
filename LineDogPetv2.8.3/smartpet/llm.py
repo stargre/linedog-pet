@@ -12,7 +12,7 @@
 """
 import json
 
-from PyQt6.QtCore import QThread, pyqtSignal
+from PyQt6.QtCore import QObject, QThread, pyqtSignal, pyqtSlot
 
 
 def _chat_url(base):
@@ -207,10 +207,11 @@ class LLMWorker(QThread):
         return out
 
 
-class LLMClient:
+class LLMClient(QObject):
     """薄封装：负责拼接 URL 头、托管 worker 引用。"""
 
     def __init__(self, cfg):
+        super().__init__()
         self.cfg = cfg
         self._workers = []
 
@@ -231,16 +232,18 @@ class LLMClient:
         if on_error is not None:
             w.failed.connect(on_error)
 
-        def _cleanup(*_args):
-            try:
-                self._workers.remove(w)
-            except ValueError:
-                pass
-            w.deleteLater()
-
-        w.finished.connect(_cleanup)
+        w.finished.connect(self._cleanup_worker)
+        # Connect Qt's lifetime slot directly. Calling deleteLater through a
+        # Python closure could dereference a stale wrapper when a later event
+        # loop delivered an old worker's queued cleanup callback.
+        w.finished.connect(w.deleteLater)
         w.start()
         return w
+
+    @pyqtSlot()
+    def _cleanup_worker(self):
+        worker=self.sender()
+        if worker in self._workers:self._workers.remove(worker)
 
     def cancel_all(self):
         for w in list(self._workers):

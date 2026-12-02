@@ -1,0 +1,687 @@
+{
+  "snack": {
+    "item_id": "snack",
+    "name": "小饼干",
+    "description": "小饼干 · 消耗后恢复体力、饱食度并获得成长。",
+    "category": "food",
+    "price": 10,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "eat",
+    "blocks_movement": false,
+    "asset_id": "furniture/snack.svg",
+    "effects": {
+      "energy": 20,
+      "mood": 8,
+      "satiety": 25
+    },
+    "rarity": "common"
+  },
+  "bone": {
+    "item_id": "bone",
+    "name": "骨头",
+    "description": "骨头 · 消耗后恢复体力、饱食度并获得成长。",
+    "category": "food",
+    "price": 15,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "eat",
+    "blocks_movement": false,
+    "asset_id": "furniture/bone.svg",
+    "effects": {
+      "energy": 20,
+      "mood": 8,
+      "satiety": 25
+    },
+    "rarity": "common"
+  },
+  "milk": {
+    "item_id": "milk",
+    "name": "牛奶",
+    "description": "牛奶 · 消耗后恢复体力、饱食度并获得成长。",
+    "category": "food",
+    "price": 12,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "eat",
+    "blocks_movement": false,
+    "asset_id": "furniture/milk.svg",
+    "effects": {
+      "energy": 20,
+      "mood": 8,
+      "satiety": 25
+    },
+    "rarity": "common"
+  },
+  "fruit": {
+    "item_id": "fruit",
+    "name": "水果",
+    "description": "水果 · 消耗后恢复体力、饱食度并获得成长。",
+    "category": "food",
+    "price": 8,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "eat",
+    "blocks_movement": false,
+    "asset_id": "furniture/fruit.svg",
+    "effects": {
+      "energy": 20,
+      "mood": 8,
+      "satiety": 25
+    },
+    "rarity": "common"
+  },
+  "food_pack": {
+    "item_id": "food_pack",
+    "name": "零食礼包",
+    "description": "零食礼包 · 消耗后恢复体力、饱食度并获得成长。",
+    "category": "food",
+    "price": 45,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "eat",
+    "blocks_movement": false,
+    "asset_id": "furniture/food_pack.svg",
+    "effects": {
+      "energy": 20,
+      "mood": 8,
+      "satiety": 25
+    },
+    "rarity": "common"
+  },
+  "ball": {
+    "item_id": "ball",
+    "name": "小球",
+    "description": "小球 · 可在家园放置并玩耍。",
+    "category": "toy",
+    "price": 50,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "play",
+    "blocks_movement": true,
+    "asset_id": "furniture/ball.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "doll": {
+    "item_id": "doll",
+    "name": "玩偶",
+    "description": "玩偶 · 可在家园放置并玩耍。",
+    "category": "toy",
+    "price": 60,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "play",
+    "blocks_movement": true,
+    "asset_id": "furniture/doll.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "yarn": {
+    "item_id": "yarn",
+    "name": "毛线球",
+    "description": "毛线球 · 可在家园放置并玩耍。",
+    "category": "toy",
+    "price": 40,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "play",
+    "blocks_movement": true,
+    "asset_id": "furniture/yarn.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "scarf": {
+    "item_id": "scarf",
+    "name": "围巾",
+    "description": "围巾 · 家园宠物支持的原创视觉覆盖层。",
+    "category": "outfit",
+    "price": 200,
+    "unlock_level": 5,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "scarf",
+    "blocks_movement": false,
+    "asset_id": "furniture/scarf.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "bow": {
+    "item_id": "bow",
+    "name": "蝴蝶结",
+    "description": "蝴蝶结 · 家园宠物支持的原创视觉覆盖层。",
+    "category": "outfit",
+    "price": 120,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "bow",
+    "blocks_movement": false,
+    "asset_id": "furniture/bow.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "hat": {
+    "item_id": "hat",
+    "name": "小帽子",
+    "description": "小帽子 · 家园宠物支持的原创视觉覆盖层。",
+    "category": "outfit",
+    "price": 180,
+    "unlock_level": 5,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "hat",
+    "blocks_movement": false,
+    "asset_id": "furniture/hat.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "backpack": {
+    "item_id": "backpack",
+    "name": "小背包",
+    "description": "小背包 · 家园宠物支持的原创视觉覆盖层。",
+    "category": "outfit",
+    "price": 200,
+    "unlock_level": 5,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "backpack",
+    "blocks_movement": false,
+    "asset_id": "furniture/backpack.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "bed": {
+    "item_id": "bed",
+    "name": "宠物床",
+    "description": "宠物床 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 300,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      3,
+      2
+    ],
+    "interaction_type": "sleep",
+    "blocks_movement": true,
+    "asset_id": "furniture/bed.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "bowl": {
+    "item_id": "bowl",
+    "name": "食盆",
+    "description": "食盆 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 40,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "eat",
+    "blocks_movement": true,
+    "asset_id": "furniture/bowl.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "sofa": {
+    "item_id": "sofa",
+    "name": "沙发",
+    "description": "沙发 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 500,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      3,
+      2
+    ],
+    "interaction_type": "relax",
+    "blocks_movement": true,
+    "asset_id": "furniture/sofa.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "rug": {
+    "item_id": "rug",
+    "name": "地毯",
+    "description": "地毯 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 80,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      3,
+      2
+    ],
+    "interaction_type": "relax",
+    "blocks_movement": false,
+    "asset_id": "furniture/rug.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "desk": {
+    "item_id": "desk",
+    "name": "工作桌",
+    "description": "工作桌 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 240,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      2,
+      2
+    ],
+    "interaction_type": "work",
+    "blocks_movement": true,
+    "asset_id": "furniture/desk.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "lamp": {
+    "item_id": "lamp",
+    "name": "台灯",
+    "description": "台灯 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 90,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "relax",
+    "blocks_movement": true,
+    "asset_id": "furniture/lamp.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "plant": {
+    "item_id": "plant",
+    "name": "花盆",
+    "description": "花盆 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 70,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "relax",
+    "blocks_movement": true,
+    "asset_id": "furniture/plant.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "toybox": {
+    "item_id": "toybox",
+    "name": "玩具箱",
+    "description": "玩具箱 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 120,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      2,
+      1
+    ],
+    "interaction_type": "play",
+    "blocks_movement": true,
+    "asset_id": "furniture/toybox.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "shelf": {
+    "item_id": "shelf",
+    "name": "书架",
+    "description": "书架 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 260,
+    "unlock_level": 5,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      2,
+      1
+    ],
+    "interaction_type": "work",
+    "blocks_movement": true,
+    "asset_id": "furniture/shelf.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "bench": {
+    "item_id": "bench",
+    "name": "花园长椅",
+    "description": "花园长椅 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 220,
+    "unlock_level": 10,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      3,
+      1
+    ],
+    "interaction_type": "relax",
+    "blocks_movement": true,
+    "asset_id": "furniture/bench.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "lantern": {
+    "item_id": "lantern",
+    "name": "庭院灯",
+    "description": "庭院灯 · 布置家园后，小狗可自动寻路互动。",
+    "category": "furniture",
+    "price": 300,
+    "unlock_level": 20,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "relax",
+    "blocks_movement": true,
+    "asset_id": "furniture/lantern.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "supply": {
+    "item_id": "supply",
+    "name": "探索补给",
+    "description": "探索补给 · 用于探索生活的备用补给。",
+    "category": "supply",
+    "price": 25,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "supply",
+    "blocks_movement": false,
+    "asset_id": "furniture/supply.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "wood": {
+    "item_id": "wood",
+    "name": "木材",
+    "description": "木材 · 探索带回的材料。",
+    "category": "material",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/wood.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "leaf": {
+    "item_id": "leaf",
+    "name": "树叶",
+    "description": "树叶 · 可在图鉴中收藏的探索纪念物。",
+    "category": "collectible",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/leaf.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "flower": {
+    "item_id": "flower",
+    "name": "花朵",
+    "description": "花朵 · 可在图鉴中收藏的探索纪念物。",
+    "category": "collectible",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/flower.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "seed": {
+    "item_id": "seed",
+    "name": "种子",
+    "description": "种子 · 探索带回的材料。",
+    "category": "material",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/seed.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "pinecone": {
+    "item_id": "pinecone",
+    "name": "松果",
+    "description": "松果 · 可在图鉴中收藏的探索纪念物。",
+    "category": "collectible",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/pinecone.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "mushroom": {
+    "item_id": "mushroom",
+    "name": "蘑菇纪念品",
+    "description": "蘑菇纪念品 · 可在图鉴中收藏的探索纪念物。",
+    "category": "collectible",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/mushroom.svg",
+    "effects": {},
+    "rarity": "rare"
+  },
+  "shell": {
+    "item_id": "shell",
+    "name": "贝壳",
+    "description": "贝壳 · 可在图鉴中收藏的探索纪念物。",
+    "category": "collectible",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/shell.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "starfish": {
+    "item_id": "starfish",
+    "name": "海星纪念品",
+    "description": "海星纪念品 · 可在图鉴中收藏的探索纪念物。",
+    "category": "collectible",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/starfish.svg",
+    "effects": {},
+    "rarity": "rare"
+  },
+  "driftwood": {
+    "item_id": "driftwood",
+    "name": "漂流木",
+    "description": "漂流木 · 探索带回的材料。",
+    "category": "material",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/driftwood.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "crystal": {
+    "item_id": "crystal",
+    "name": "雪花晶石",
+    "description": "雪花晶石 · 可在图鉴中收藏的探索纪念物。",
+    "category": "collectible",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/crystal.svg",
+    "effects": {},
+    "rarity": "common"
+  },
+  "summit": {
+    "item_id": "summit",
+    "name": "山顶纪念章",
+    "description": "山顶纪念章 · 可在图鉴中收藏的探索纪念物。",
+    "category": "collectible",
+    "price": 0,
+    "unlock_level": 1,
+    "stackable": true,
+    "max_stack": 9999,
+    "footprint": [
+      1,
+      1
+    ],
+    "interaction_type": "",
+    "blocks_movement": false,
+    "asset_id": "furniture/summit.svg",
+    "effects": {},
+    "rarity": "rare"
+  }
+}

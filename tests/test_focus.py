@@ -32,7 +32,7 @@ class FocusTests(unittest.TestCase):
         self.assertFalse(self.model.feed())
         self.assertEqual(self.model.level, 2)
         self.assertEqual(self.model.data["xp"], 110)
-        self.assertEqual(self.model.data["affection"], 12)
+        self.assertEqual(self.model.data["affection"], 13)
 
     def test_pause_resume_excludes_paused_time(self):
         self.model.start(1)
@@ -48,7 +48,7 @@ class FocusTests(unittest.TestCase):
         self.advance(20)
         cfg = copy.deepcopy(self.cfg)
         self.clock += 86400
-        restored = FocusModel(cfg, clock=lambda: self.clock)
+        restored = FocusModel(cfg, clock=lambda: self.clock, service=self.model.service)
         self.assertFalse(restored.running)
         self.assertEqual(restored.remaining, 40)
         self.assertEqual(restored.data["sessions"], 0)
@@ -58,7 +58,7 @@ class FocusTests(unittest.TestCase):
             self.clock += 1
             restored.tick()
         self.assertEqual(restored.data["sessions"], 1)
-        again = FocusModel(copy.deepcopy(cfg), clock=lambda: self.clock)
+        again = FocusModel(copy.deepcopy(cfg), clock=lambda: self.clock, service=self.model.service)
         self.assertIsNone(again.tick())
         self.assertEqual(again.data["sessions"], 1)
 

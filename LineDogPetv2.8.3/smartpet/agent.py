@@ -20,6 +20,24 @@ from .tools import build_default_registry
 
 MAX_HISTORY = 10
 
+
+def tool_result_json(payload, budget=6000):
+    """Bound context without cutting JSON in the middle of a value."""
+    payload=json.loads(json.dumps(payload,ensure_ascii=False))
+    text=json.dumps(payload,ensure_ascii=False)
+    while len(text)>budget:
+        lists=[v for v in payload.values() if isinstance(v,list) and v]
+        if lists:
+            max(lists,key=lambda v:len(json.dumps(v,ensure_ascii=False))).pop()
+            payload['truncated']=True
+        else:
+            payload={k:(v[:500] if isinstance(v,str) else v) for k,v in payload.items()}
+            payload['truncated']=True
+            if len(json.dumps(payload,ensure_ascii=False))>budget:
+                payload={'ok':payload.get('ok',False),'error':'结果过大，请缩小查询范围','truncated':True}
+        text=json.dumps(payload,ensure_ascii=False)
+    return text
+
 # 系统提示里始终强调的"行为准则"：短、口语、先动手再说话
 RULES = (
     "【行为准则】\n"
@@ -76,6 +94,7 @@ class Agent(QObject):
             "on_error": on_error,
             "started": time.time(),
         }
+        self.tools.intent_text = str(user_text)
         self._request()
         return self._run
 
@@ -193,7 +212,7 @@ class Agent(QObject):
             run["messages"].append({
                 "role": "tool",
                 "tool_call_id": call.get("id") or name,
-                "content": json.dumps(payload, ensure_ascii=False)[:1200],
+                "content": tool_result_json(payload),
             })
         # 中间轮的旁白不要混进最终正文
         run["text"] = ""

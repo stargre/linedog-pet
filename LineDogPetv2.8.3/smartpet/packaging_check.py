@@ -59,17 +59,22 @@ def run():
                 clock[0] += 1
                 pet_app.focus.tick()
             assert pet_app.focus.model.data["sessions"] == 1, "Focus reward"
-            pet_app.feed()
+            pet_app.life.use_item('snack','packaging-feed')
+            pet_app.pet.feed()
             assert pet_app.pet.state == EAT, "Eating animation"
             with open(target / "config.json", encoding="utf-8") as fp:
                 saved = json.load(fp)
-            restored = FocusModel(saved)
+            restored = FocusModel(saved,service=pet_app.life)
             assert restored.data["xp"] == 17, "Persisted growth"
             assert restored.data["feeds"] == 1, "Persisted feeding"
+            from .life.validation import exercise_life
+            report['life_snapshot']=exercise_life(pet_app,qapp,target/'v4')
             assert not report["errors"], "Qt callback errors"
             report.update(ok=True, gif_count=len(gifs),
                           checks=["Qt GUI", "GIF animations", "Bongo assets", "notification scripts",
-                                  "theme assets", "Windows credentials", "focus reward", "feeding", "persistence"])
+                                  "theme assets", "Windows credentials", "focus reward", "feeding", "persistence",
+                                  "life center", "task-linked focus", "forest dispatch", "chest claim", "shop", "inventory",
+                                  "home placement", "A* movement", "furniture interaction", "outfits", "five maps"])
         except Exception:
             report["errors"].append(traceback.format_exc())
         finally:

@@ -1,0 +1,16 @@
+{
+  "coin_seconds": 60,
+  "xp_seconds": 30,
+  "snack_seconds": 1500,
+  "task_min_seconds": 300,
+  "task_coins": 5,
+  "feed_xp": 15,
+  "feed_affection": 3,
+  "max_stopwatch_seconds": 10800,
+  "gap_seconds": 10,
+  "gather_cooldown": 600,
+  "furniture_cooldown": 60,
+  "desktop_affection_cooldown": 30,
+  "exploration_xp": 10,
+  "exploration_coins": 10
+}

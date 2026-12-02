@@ -49,4 +49,6 @@ LineDogPetv2.8.3/notification-runtime/
 # Packaged application and PyInstaller intermediate files
 /build/
 /dist/
+/dist-*/
+focus_growth-v3-backup.json
 /pip-*/

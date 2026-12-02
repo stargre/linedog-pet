@@ -12,6 +12,12 @@ py -3.12 -m venv .venv
 
 ## Windows EXE
 
+V4.0 本次产物为 `dist-v4\LineDogPet.exe`。保留旁边 `_internal` 文件夹。先退出旧桌宠再运行；本次开发没有自动升级正式存档。
+
+不覆盖旧 EXE 的构建命令：`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\build_exe.ps1 -SkipInstall -OutputDirectory dist-v4`。需要安装构建依赖时去掉 `-SkipInstall`。V4 无新增第三方运行依赖，音频使用既有 PyQt6 的 QtMultimedia。
+
+V4 默认数据根目录沿用原程序，新增 `life.db` 和迁移前的 `focus_growth-v3-backup.json`。详见 [迁移说明](docs/DATA_MIGRATION.md)。构建缓存与产物限制在项目内；业务验证使用独立配置，不覆盖个人数据。
+
 已打包时直接双击 `dist\LineDogPet.exe`。它是 GUI 程序，包含 Python、Qt 和内置小狗素材，运行时不需要另装 Python，也不会弹出启动命令行。**请保留旁边的 `_internal` 文件夹；移动程序时整个 `dist` 文件夹一起复制，也可以为 EXE 创建桌面快捷方式。**
 
 自己构建：双击项目根目录的 `build_exe.bat`，或执行：

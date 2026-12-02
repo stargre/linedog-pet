@@ -69,9 +69,9 @@ class ToolRegistry:
                 return False, {"ok": False, "error": "工具参数未通过 Schema 校验"}
             result = tool.handler(**args)
         except TypeError as e:
-            return False, {"error": "参数不匹配：%s" % e}
+            return False, {"ok": False, "error": "参数不匹配：%s" % e}
         except Exception as e:
-            return False, {"error": "%s: %s" % (type(e).__name__, e)}
+            return False, {"ok": False, "error": "%s: %s" % (type(e).__name__, e)}
         if result is None:
             result = {"ok": True}
         if not isinstance(result, dict):
@@ -311,4 +311,7 @@ def build_default_registry(app):
     if app.cfg.get("memory_enabled", True):
         reg.add(_tool_remember(app))
         reg.add(_tool_recall(app))
+    if hasattr(app,'life'):
+        from .life.tools import register_life_tools
+        register_life_tools(reg,app)
     return reg

@@ -6,5 +6,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo [OK] Double-click dist\LineDogPet.exe to start.
+echo [OK] Use the output path printed above. Keep its _internal folder.
 pause
