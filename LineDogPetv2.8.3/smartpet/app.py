@@ -167,6 +167,8 @@ class PetApp(QObject):
             lambda: (self.pet.state,
                      self.cfg.get("mood", 0.0),
                      self.cfg.get("energy", 0.0)))
+        from .notifications.manager import NotificationManager
+        self.notifications = NotificationManager(self)
         self.agent = Agent(self)
         self.perception.start()
         self.status_dlg = None
@@ -311,6 +313,7 @@ class PetApp(QObject):
         act_status.triggered.connect(self.open_status)
         menu.addAction(self.act_visibility)
         menu.addAction(act_settings)
+        menu.addAction("应用消息提醒…", self.notifications.open)
         menu.addAction(act_status)
         menu.addSeparator()
 
@@ -436,7 +439,7 @@ class PetApp(QObject):
             if cn and getattr(self, "perception", None) is not None:
                 self.perception.note(kind, cn)
             if kind in ("feed", "play", "chase", "hide", "chat", "milestone") \
-                    and getattr(self, "memory", None) is not None:
+                    and self.cfg.get("memory_enabled", True) and getattr(self, "memory", None) is not None:
                 self.memory.add_episode(
                     kind, "%s（心情%d/体力%d）" % (
                         cn or kind, int(self.cfg.get("mood", 0)),
@@ -474,16 +477,22 @@ class PetApp(QObject):
 
     # ---------------- 插件 / 游戏模式 ----------------
     def _pet_plugin_menu(self):
-        """右键小狗时调用：有可用插件才返回菜单，否则返回 None（保持原挠下巴）。"""
-        if not self.cfg.get("plugins_pet_menu", True):
-            return None      # 设置→插件→更多 里可关闭右键便捷入口
+        """桌宠常用入口始终可用；插件开关仅控制插件条目。"""
+        menu = QMenu()
+        menu.addAction("自身状态…", self.open_status)
+        menu.addAction("设置…", self.open_settings)
+        menu.addAction("AI 对话…", self.open_chat)
+        menu.addAction("应用消息提醒…", self.notifications.open)
+        menu.addSeparator()
+        menu.addAction("喂食", self.feed)
+        menu.addAction("玩耍", self.play)
+        menu.addAction("小狗日记…", self.open_diary)
         try:
-            entries = self.plugins.menu_entries()
+            entries = self.plugins.menu_entries() if self.cfg.get("plugins_pet_menu", True) else []
         except Exception:
             entries = []
-        if not entries:
-            return None
-        menu = QMenu()
+        if entries:
+            menu.addSeparator()
         for pid, label in entries:
             act = QAction(label, menu)
             act.triggered.connect(lambda _=False, p=pid: self._launch_plugin(p))
@@ -492,6 +501,8 @@ class PetApp(QObject):
         chin = QAction("挠下巴", menu)
         chin.triggered.connect(self.pet.do_chin)
         menu.addAction(chin)
+        menu.addSeparator()
+        menu.addAction("退出桌宠", self.quit_app)
         self._apply_menu_theme(menu)
         return menu
 
@@ -1217,6 +1228,9 @@ class PetApp(QObject):
     def open_settings(self, focus_tab=None):
         dlg = SettingsDialog(self.cfg, assets=self.assets,
                              plugins=self.plugins, focus_tab=focus_tab)
+        notification_button = QPushButton("应用消息提醒设置…")
+        notification_button.clicked.connect(self.notifications.open)
+        dlg.layout().addWidget(notification_button)
         # 实时预览：拖动大小滑块 / 切换形象立即生效，取消时会由 _reject_restore 还原
         dlg.preview_size_changed.connect(self._preview_size)
         dlg.preview_character_changed.connect(self._preview_character)
@@ -1254,7 +1268,17 @@ class PetApp(QObject):
     def _on_dark_mode(self, _on):
         """设置面板里切换了深色模式：立即刷新托盘菜单等全局 UI。"""
         self._apply_menu_theme(self.tray.contextMenu())
+        self._refresh_open_panel_themes()
         self.save()
+
+    def _refresh_open_panel_themes(self):
+        from .panels import apply_theme
+        for panel in (self.chat,self.status_dlg,self.notifications.window):
+            if panel is not None:
+                if hasattr(panel,"refresh_theme"):
+                    panel.refresh_theme()
+                else:
+                    apply_theme(panel,self.cfg)
 
     def _on_milestone_unlocked(self):
         """隐藏彩蛋解锁：连续点击【关于】5 次后显示里程碑入口。"""
@@ -1355,6 +1379,7 @@ class PetApp(QObject):
             self.chat.set_ai_enabled(bool(self.cfg.get("ai_enabled")))
             self.chat.set_character_name(ai_mod.character_display_name(
                 self.cfg.get("character", "xiaobai")))
+        self._refresh_open_panel_themes()
         self.save()
 
     def _apply_lock_corner(self, immediate=False):
@@ -1427,7 +1452,8 @@ class PetApp(QObject):
         QTimer.singleShot(600, self._release_memory)
 
     def _on_chat_msg(self, role, text):
-        self._chat_new.append((role, text, time.time()))
+        self.chat_db.add_many([(role, text, time.time())])
+        self.chat_db.trim(200)
 
     def _save_chat(self):
         if not self._chat_new:
@@ -1448,7 +1474,7 @@ class PetApp(QObject):
         self.chat.add_msg("user", text)
         diary_mod.record("chat", self.cfg.get("mood"), self.cfg.get("energy"))
         try:
-            if getattr(self, "memory", None) is not None:
+            if self.cfg.get("memory_enabled", True) and getattr(self, "memory", None) is not None:
                 self.memory.add_episode("chat", "你：%s" % text[:60])
         except Exception:
             pass
@@ -1595,6 +1621,8 @@ class PetApp(QObject):
 
     # ---------------- 全局快捷键 ----------------
     def _register_hotkey(self):
+        if os.environ.get("LINEDOG_DATA_DIR"):
+            return
         if not winapi.IS_WINDOWS:
             return
         winapi.unregister_hotkey(HOTKEY_ID)
@@ -1682,6 +1710,7 @@ class PetApp(QObject):
             pass
 
     def quit_app(self):
+        self.notifications.close()
         self.save()
         self._save_chat()
         try:
@@ -1737,6 +1766,8 @@ def main():
         app.setWindowIcon(QIcon(icon_path))
 
     pet_app = PetApp(app)
+    if "--notifications" in sys.argv:
+        QTimer.singleShot(600,pet_app.notifications.open)
 
     # 全局快捷键消息
     hotfilter = HotkeyFilter(pet_app.toggle_pet)

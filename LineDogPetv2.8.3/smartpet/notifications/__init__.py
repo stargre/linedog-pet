@@ -1,0 +1,1 @@
+"""Local application notifications only."""

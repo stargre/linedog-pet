@@ -217,7 +217,7 @@ class PerceptionBus(QObject):
         t = _short(text, 60)
         if t and t != self._clipboard_note:
             self._clipboard_note = t
-            self._push("clipboard", "复制了：%s" % t)
+            self._push("clipboard", "剪贴板内容已变化（内容不进入 AI 上下文）")
 
     def note(self, kind, text):
         """给业务层用：把一次互动记进感知流。"""
@@ -231,6 +231,8 @@ class PerceptionBus(QObject):
         return list(self._events)[-n:]
 
     def context_text(self, max_events=4):
+        if not self.cfg.get("perception_enabled", True):
+            return ""
         return self._snap.context_text(max_events=max_events)
 
     def _push(self, kind, text):

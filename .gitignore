@@ -4,6 +4,22 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+.dev-profiles/
+.test-artifacts/
+.test-artifacts-*/
+.test-results.log
+.qt-results.log
+.qt-exception.log
+.app-probe.log
+.benchmark-results.log
+smartpet_arrow_*.png
+server_data/
+.pip-*.log
+.env
+linedog-source.tar.gz
+LineDogPetv2.8.3/debug.log
+LineDogPetv2.8.3/smartpet_crash.log
+LineDogPetv2.8.3/smartpet_sounds/
 
 # ---- 运行期产物（配置/日记/插件存档都在 D:\LineDogPet，不进仓库）----
 config.json
@@ -21,3 +37,11 @@ desktop.ini
 # ---- 上游遗留的临时备份 ----
 *.bak
 *.bak2
+
+# Native UI asset cache
+ui-cache/
+
+# Local runtime output
+debug.log
+smartpet_sounds/
+LineDogPetv2.8.3/notification-runtime/

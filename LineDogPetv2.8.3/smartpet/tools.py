@@ -31,8 +31,9 @@ class Tool:
 
 
 class ToolRegistry:
-    def __init__(self):
+    def __init__(self, permission_check=None):
         self._tools = {}
+        self.permission_check = permission_check
 
     def add(self, tool):
         self._tools[tool.name] = tool
@@ -53,10 +54,19 @@ class ToolRegistry:
         if tool is None:
             return False, {"error": "没有这个工具：%s" % name,
                            "available": self.names()}
-        args = args if isinstance(args, dict) else {}
+        args = {} if args is None else args
+        if not isinstance(args, dict):
+            return False, {"ok": False, "error": "参数必须是对象"}
         if "_raw" in args:
             return False, {"error": "参数不是合法 JSON，请重新组织参数"}
         try:
+            if tool.permission != "safe" and (not self.permission_check or not self.permission_check(tool.permission)):
+                return False, {"ok": False, "error": "工具权限未授权"}
+            from jsonschema import Draft202012Validator
+            schema = {**tool.parameters, "additionalProperties": False}
+            errors = list(Draft202012Validator(schema).iter_errors(args))
+            if errors:
+                return False, {"ok": False, "error": "工具参数未通过 Schema 校验"}
             result = tool.handler(**args)
         except TypeError as e:
             return False, {"error": "参数不匹配：%s" % e}
@@ -67,7 +77,7 @@ class ToolRegistry:
         if not isinstance(result, dict):
             result = {"ok": True, "result": result}
         result.setdefault("ok", True)
-        return True, result
+        return bool(result["ok"]), result
 
 
 # ---------------- 内置工具 ----------------
@@ -216,7 +226,7 @@ def _tool_status(app):
 def _tool_environment(app):
     def handler():
         snap = getattr(app, "perception", None)
-        if snap is None:
+        if snap is None or not app.cfg.get("perception_enabled", True):
             return {"ok": False, "error": "感知模块未启用"}
         return {"ok": True, "environment": snap.context_text(max_events=6),
                 "foreground": snap.snapshot().app_title,
@@ -230,6 +240,8 @@ def _tool_environment(app):
 
 def _tool_remember(app):
     def handler(key="", value="", kind="fact"):
+        if not app.cfg.get("memory_enabled", True):
+            return {"ok": False, "error": "记忆已关闭"}
         if not (key and value):
             return {"ok": False, "error": "key 和 value 都不能为空"}
         ok = app.memory.remember(str(key)[:80], str(value)[:400],
@@ -247,6 +259,8 @@ def _tool_remember(app):
 
 def _tool_recall(app):
     def handler(query=""):
+        if not app.cfg.get("memory_enabled", True):
+            return {"ok": False, "error": "记忆已关闭"}
         q = str(query or "").strip()
         if not q:
             facts = app.memory.facts(limit=10)

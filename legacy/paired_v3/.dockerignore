@@ -1,0 +1,10 @@
+.git
+.venv
+.dev-profiles
+.test-artifacts*
+**/__pycache__
+**/*.pyc
+**/*.db*
+LineDogPetv2.8.3/pets
+*.log
+.env

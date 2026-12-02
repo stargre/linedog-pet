@@ -1,0 +1,15 @@
+[Unit]
+Description=LineDogPet private relay
+After=network-online.target
+[Service]
+User=linedog
+WorkingDirectory=/opt/linedog
+EnvironmentFile=/etc/linedog.env
+ExecStart=/opt/linedog/.venv/bin/uvicorn server.main:create_app --factory --host 127.0.0.1 --port 8765 --workers 1 --ws-max-size 16384 --no-access-log
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/linedog
+[Install]
+WantedBy=multi-user.target

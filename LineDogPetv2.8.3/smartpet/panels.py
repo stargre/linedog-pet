@@ -12,8 +12,8 @@ from PyQt6.QtWidgets import (
     QColorDialog, QMessageBox, QFrame, QFileDialog, QInputDialog,
     QPlainTextEdit, QStackedWidget, QSpinBox, QApplication,
 )
-from PyQt6.QtCore import Qt, pyqtSignal, QUrl, QTimer, QSize, QThread
-from PyQt6.QtGui import (QKeySequence, QColor, QPixmap, QDesktopServices, QPainter,
+from PyQt6.QtCore import Qt, pyqtSignal, QUrl, QTimer, QSize, QThread, QVariantAnimation, QEasingCurve, QRectF
+from PyQt6.QtGui import (QKeySequence, QColor, QPixmap, QDesktopServices, QPainter, QIcon, QPen,
                          QTextCursor, QTextCharFormat)
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkRequest
 
@@ -35,24 +35,59 @@ class ToggleSwitch(QCheckBox):
 
     def __init__(self, text=""):
         super().__init__("")
-        self._w, self._h = 56, 28
+        self._w, self._h = 48, 26
+        self._animated_switch=True
+        self._progress=float(self.isChecked())
+        self._slide=QVariantAnimation(self)
+        self._slide.setDuration(150)
+        self._slide.setEasingCurve(QEasingCurve.Type.OutCubic)
+        self._slide.valueChanged.connect(self._move_knob)
+        self.toggled.connect(self._animate)
         self.setFixedSize(self._w, self._h)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
     def hitButton(self, pos):
         return self.contentsRect().contains(pos)
 
+    def setChecked(self,on):
+        super().setChecked(on)
+        if hasattr(self,"_slide") and (self.signalsBlocked() or not self.isVisible()):
+            self._slide.stop()
+            self._progress=float(self.isChecked())
+            self.update()
+
+    def _animate(self,on):
+        self._slide.stop()
+        self._slide.setStartValue(self._progress)
+        self._slide.setEndValue(float(on))
+        self._slide.start()
+
+    def _move_knob(self,value):
+        self._progress=float(value)
+        self.update()
+
     def paintEvent(self, ev):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         r = self._h / 2
-        on = self.isChecked()
+        on=QColor(self.property("uiAccent") or "#ff96bb")
+        off=QColor("#b6c0ce")
+        progress=self._progress
+        track=QColor(*[round(a*(1-progress)+b*progress) for a,b in zip(off.getRgb()[:3],on.getRgb()[:3])])
+        if self.underMouse() and self.isEnabled():
+            track=track.lighter(106)
+        if not self.isEnabled():
+            p.setOpacity(.4)
         p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor("#ff96bb") if on else QColor("#c8c8c8"))
+        p.setBrush(track)
         p.drawRoundedRect(0, 0, self._w, self._h, r, r)
-        x = (self._w - self._h) if on else 0
+        x = (self._w - self._h)*progress
         p.setBrush(QColor("white"))
-        p.drawEllipse(int(x) + 2, 2, self._h - 4, self._h - 4)
+        p.drawEllipse(QRectF(x+3,3,self._h-6+(2 if self.isDown() else 0),self._h-6))
+        if self.hasFocus():
+            p.setBrush(Qt.BrushStyle.NoBrush)
+            p.setPen(QColor("#6f829d"))
+            p.drawRoundedRect(QRectF(1,1,self._w-2,self._h-2),r,r)
         p.end()
 
     def sizeHint(self):
@@ -61,76 +96,8 @@ class ToggleSwitch(QCheckBox):
 _ITEM_EMOJI = {name: emoji for name, emoji in DROP_LIBRARY}
 
 def _color_family(base, dark=False):
-    """从主题色 HSV 派生一整套配色，返回 dict。
-
-    dark=False 浅色：白底深字；dark=True 深色：深底浅字。
-    """
-    c = QColor(base)
-    if not c.isValid():
-        c = QColor("#ff96bb")
-    h, s, v = c.getHsv()[:3]
-
-    def hsv(hh, ss, vv):
-        return QColor.fromHsv(int(hh) % 360, max(0, min(255, int(ss))),
-                              max(0, min(255, int(vv)))).name()
-    if dark:
-        # —— 深色模式：深底浅字，控件边框提亮、文字用浅色 ——
-        return {
-            "main":       hsv(h, max(35, s), min(255, v + 20)),
-            "dark":       hsv(h, min(255, s + 60), 30),
-            "darker":     hsv(h, min(255, s + 40), 20),
-            "bg":         hsv(h, max(5, s // 6), 17),
-            "bg2":        hsv(h, max(6, s // 7), 22),
-            "input":      hsv(h, max(6, s // 7), 27),
-            "border":     hsv(h, max(18, s // 2), 52),
-            "border2":    hsv(h, max(15, s // 2), 60),
-            "hover":      hsv(h, min(255, s + 30), min(255, v + 60)),
-            "pressed":    hsv(h, s, max(30, v - 30)),
-            "disabled":   hsv(h, 10, 42),
-            "disabled_t": hsv(h, 10, 118),
-            "flat":       hsv(h, max(12, s // 4), 30),
-            "flat_h":     hsv(h, max(22, s // 3), 42),
-            "flat_text":  hsv(h, 25, 212),
-            "text":       hsv(h, 18, 236),
-            "text2":      hsv(h, 10, 200),
-            "tab_sel":    hsv(h, min(255, s + 40), 238),
-            "tab_text":   hsv(h, min(255, s + 20), 185),
-            "hint":       hsv(h, 28, 190),
-            "slider_g":   hsv(h, max(10, s // 3), 52),
-            "slider_s":   hsv(h, min(255, s + 20), min(255, v + 30)),
-            "scroll":     hsv(h, 15, 58),
-            "scroll_h":   hsv(h, 25, 82),
-            "selection":  hsv(h, min(255, s + 20), min(255, v + 30)),
-            "group_t":    hsv(h, min(255, s + 50), 214),
-        }
-    return {
-        "main":       hsv(h, s, v),
-        "dark":       hsv(h, min(255, s + 50), max(70, v - 50)),
-        "darker":     hsv(h, min(255, s + 80), max(50, v - 80)),
-        "bg":         hsv(h, max(8, s // 5), 250),
-        "bg2":        hsv(h, max(5, s // 6), 252),
-        "input":      hsv(h, 0, 255),
-        "border":     hsv(h, max(20, s // 2), 225),
-        "border2":    hsv(h, max(15, s // 2), 235),
-        "hover":      hsv(h, min(255, s + 10), max(100, v - 10)),
-        "pressed":    hsv(h, min(255, s + 40), max(70, v - 40)),
-        "disabled":   hsv(h, max(10, s // 4), 235),
-        "disabled_t": hsv(h, max(20, s // 3), 200),
-        "flat":       hsv(h, max(15, s // 4), 245),
-        "flat_h":     hsv(h, max(20, s // 3), 235),
-        "flat_text":  hsv(h, min(255, s + 30), max(80, v - 40)),
-        "text":       hsv(h, min(255, s + 60), max(40, v - 70)),
-        "text2":      hsv(h, min(255, s + 70), max(30, v - 80)),
-        "tab_sel":    hsv(h, min(255, s + 40), max(80, v - 40)),
-        "tab_text":   hsv(h, min(255, s + 30), max(90, v - 50)),
-        "hint":       hsv(h, min(255, s + 20), max(100, v - 30)),
-        "slider_g":   hsv(h, max(30, s // 2), 230),
-        "slider_s":   hsv(h, min(255, s + 10), max(100, v - 10)),
-        "scroll":     hsv(h, max(30, s // 2), 220),
-        "scroll_h":   hsv(h, max(40, s // 2), 200),
-        "selection":  hsv(h, min(255, s + 20), max(120, v - 20)),
-        "group_t":    hsv(h, min(255, s + 50), max(70, v - 50)),
-    }
+    from .ui import theme_palette
+    return theme_palette(base,dark)
 
 
 def _arrow_png(color):
@@ -142,7 +109,9 @@ def _arrow_png(color):
         from PyQt6.QtGui import QImage, QPainter, QColor
         from PyQt6.QtCore import QPoint
         key = (color or "").lstrip("#") or "hover"
-        p = os.path.join(tempfile.gettempdir(), "smartpet_arrow_%s.png" % key)
+        cache = os.path.join(cfgmod.data_dir(), "ui-cache")
+        os.makedirs(cache, exist_ok=True)
+        p = os.path.join(cache, "arrow_%s.png" % key)
         if not os.path.exists(p):
             img = QImage(14, 14, QImage.Format.Format_ARGB32)
             img.fill(0)
@@ -158,87 +127,10 @@ def _arrow_png(color):
         return ""
 
 
-def generate_style(theme_color="#ff96bb", radius=8, opacity=1.0, dark=False):
-    """根据主题色/圆角/透明度/深浅色动态生成 QSS。"""
-    c = _color_family(theme_color, dark=dark)
-    r = int(radius)
-    arrow = _arrow_png(c['hover'])
-    arrow_css = f'image:url("{arrow}"); ' if arrow else ''
-    # 悬停底色在两模式下都是亮粉：浅色用白字，深色用近黑字才有对比。
-    hover_text = c['darker'] if dark else '#fff'
-    return f"""
-/* ===== 动态主题：{theme_color} {'深色' if dark else '浅色'} ===== */
-QDialog, QWidget#root {{ background:{c['bg']}; }}
-QGroupBox {{ font: bold 9pt 'Microsoft YaHei'; border:1px solid {c['border']};
-            border-radius:{r+2}px; margin-top:12px; padding:10px; color:{c['group_t']};
-            background:{c['bg2']}; }}
-QGroupBox::title {{ left:12px; padding:0 5px; background:{c['bg']}; }}
-QPushButton {{ background:{c['main']}; border:none; border-radius:{r}px; padding:7px 16px;
-              font:bold 9pt 'Microsoft YaHei'; color:{c['darker']}; }}
-QPushButton:hover {{ background:{c['hover']}; color:{hover_text}; }}
-QPushButton:pressed {{ background:{c['pressed']}; }}
-QPushButton:disabled {{ background:{c['disabled']}; color:{c['disabled_t']}; }}
-QPushButton#flat {{ background:{c['flat']}; color:{c['flat_text']}; }}
-QPushButton#flat:hover {{ background:{c['flat_h']}; color:{c['darker']}; }}
-QLabel {{ font:9pt 'Microsoft YaHei'; color:{c['text']}; }}
-QComboBox, QLineEdit, QKeySequenceEdit, QTextEdit, QPlainTextEdit {{
-    background:{c['input']}; border:1px solid {c['border2']}; border-radius:{r-1}px; padding:4px 6px;
-    font:9pt 'Microsoft YaHei'; color:{c['text2']}; selection-background-color:{c['selection']};}}
-QComboBox:hover, QLineEdit:hover, QTextEdit:hover {{ border-color:{c['main']}; }}
-QComboBox:focus, QLineEdit:focus, QTextEdit:focus {{ border:1px solid {c['hover']}; }}
-QComboBox::drop-down {{ border:none; width:20px; }}
-QComboBox::down-arrow {{ {arrow_css}width:10px; height:8px; }}
-QComboBox QAbstractItemView {{ background:{c['input']}; color:{c['text']};
-    selection-background-color:{c['main']}; selection-color:{c['darker']};
-    border:1px solid {c['border2']}; }}
-QCheckBox {{ font:9pt 'Microsoft YaHei'; color:{c['text']}; spacing:7px; }}
-QTabWidget::pane {{ border:1px solid {c['border']}; border-radius:{r}px; top:-1px;
-    background:{c['bg2']}; }}
-QTabBar {{ background:transparent; }}
-QTabBar::tab {{ font:10.5pt 'Microsoft YaHei'; padding:9px 12px; margin-right:3px;
-    min-height:16px;
-    background:{c['flat']}; color:{c['tab_text']};
-    border-top-left-radius:{r}px; border-top-right-radius:{r}px;
-    border:1px solid {c['border']}; border-bottom:none; }}
-QTabBar::tab:selected {{ background:{c['bg2']}; color:{c['tab_sel']}; font-weight:bold; }}
-QTabBar::tab:!selected:hover {{ background:{c['flat_h']}; }}
-QProgressBar {{ border:1px solid {c['border2']}; border-radius:{r-2}px; background:{c['input']};
-    text-align:center; height:16px; color:{c['darker']}; font:9pt 'Microsoft YaHei'; }}
-QProgressBar::chunk {{ background:{c['main']}; border-radius:{r-3}px; }}
-QSlider::groove:horizontal {{ height:5px; background:{c['slider_g']}; border-radius:2px; }}
-QSlider::sub-page:horizontal {{ background:{c['slider_s']}; border-radius:2px; }}
-QSlider::handle:horizontal {{ width:14px; height:14px; margin:-6px 0;
-    background:{c['input']}; border:2px solid {c['hover']}; border-radius:8px; }}
-QSlider::handle:horizontal:hover {{ background:{c['bg']}; }}
-QScrollBar:vertical {{ background:transparent; width:10px; margin:2px; }}
-QScrollBar::handle:vertical {{ background:{c['scroll']}; border-radius:5px; min-height:24px; }}
-QScrollBar::handle:vertical:hover {{ background:{c['scroll_h']}; }}
-QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page,
-QScrollBar::sub-page {{ height:0; background:transparent; }}
-QScrollBar:horizontal {{ background:transparent; height:10px; }}
-QScrollBar::handle:horizontal {{ background:{c['scroll']}; border-radius:5px; min-width:24px; }}
-QToolTip {{ background:{c['bg2']}; color:{c['text']}; border:1px solid {c['border']};
-    border-radius:5px; padding:3px 6px; }}
-QScrollArea {{ background:{c['bg2']}; border:none; }}
-QScrollArea > QWidget > QWidget {{ background:{c['bg2']}; }}
-QMenu {{ background:{c['bg2']}; border:1px solid {c['border']}; border-radius:{r}px;
-    padding:4px; }}
-QMenu::item {{ padding:6px 24px; border-radius:{r-2}px; color:{c['text']}; }}
-QMenu::item:selected {{ background:{c['main']}; color:{c['darker']}; }}
-QMenu::separator {{ height:1px; background:{c['border']}; margin:4px 8px; }}
-QMessageBox QLabel {{ color:{c['text']}; }}
-QMessageBox QPushButton {{ min-width:64px; }}
-/* ===== 可折叠分组卡片（设置页）===== */
-QFrame#collSection {{ background:{c['bg2']}; border:1px solid {c['border']};
-    border-radius:{r+3}px; }}
-QPushButton#collHeader {{ background:transparent; border:none;
-    border-radius:{r+2}px; padding:11px 14px; text-align:left;
-    font:bold 10pt 'Microsoft YaHei'; color:{c['tab_sel']}; }}
-QPushButton#collHeader:hover {{ background:{c['flat_h']}; }}
-QWidget#collBody {{ background:transparent; }}
-QLabel#collRowLabel {{ color:{c['text2']}; font:9pt 'Microsoft YaHei'; }}
-QLabel#collHint {{ color:{c['hint']}; font:8.5pt 'Microsoft YaHei'; }}
-"""
+def generate_style(theme_color="#ff96bb", radius=12, opacity=1.0, dark=False):
+    from .ui import stylesheet
+    colors=_color_family(theme_color,dark)
+    return stylesheet(theme_color,radius,dark,_arrow_png(colors["hint"]))
 
 
 def apply_theme(widget, cfg):
@@ -249,6 +141,10 @@ def apply_theme(widget, cfg):
         cfg.get("panel_opacity", 1.0),
         dark=bool(cfg.get("dark_mode", False)))
     widget.setStyleSheet(s)
+    from .ui import install_interactions
+    accent=cfg.get("theme_color","#ff96bb")
+    install_interactions(widget,accent)
+    QTimer.singleShot(0,lambda:install_interactions(widget,accent))
     try:
         widget.setWindowOpacity(float(cfg.get("panel_opacity", 1.0)))
     except Exception:
@@ -330,9 +226,15 @@ class CollapsibleSection(QFrame):
         self.set_expanded(expanded)
 
     def _sync_header(self):
-        arrow = "▾" if self._open else "▸"
-        ic = (self._icon + " ") if self._icon else ""
-        self._header.setText("%s   %s%s" % (arrow, ic, self._title))
+        image=QPixmap(14,14);image.fill(Qt.GlobalColor.transparent)
+        p=QPainter(image);p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setPen(QPen(QColor("#8190a5"),1.6,Qt.PenStyle.SolidLine,Qt.PenCapStyle.RoundCap))
+        if self._open:
+            p.drawLine(3,5,7,9);p.drawLine(7,9,11,5)
+        else:
+            p.drawLine(5,3,9,7);p.drawLine(9,7,5,11)
+        p.end();self._header.setIcon(QIcon(image));self._header.setIconSize(QSize(14,14))
+        self._header.setText(self._title)
 
     def _on_click(self, checked):
         self.set_expanded(checked)
@@ -460,8 +362,8 @@ class SettingsDialog(QDialog):
 
         # 顶部：左边标题，右上角深色模式切换（太阳/月亮）
         header = QHBoxLayout()
-        title_lbl = QLabel("<b style='color:#d6497a;'>LineDogPet</b> 设置")
-        title_lbl.setStyleSheet("font:bold 11pt 'Microsoft YaHei'; border:none;")
+        title_lbl = QLabel("LineDogPet  /  设置")
+        title_lbl.setProperty("role","title")
         self.dark_btn = QPushButton()
         self.dark_btn.setObjectName("flat")
         # 全局 QPushButton 的 padding(7px 16px) 会把 30x30 按钮内容区挤没，
@@ -933,7 +835,8 @@ class SettingsDialog(QDialog):
         cancel = QPushButton("取消")
         cancel.setObjectName("flat")
         cancel.clicked.connect(self._reject_restore)
-        ok = QPushButton("保存")
+        ok = QPushButton("保存更改")
+        ok.setProperty("variant","primary")
         ok.clicked.connect(self._save_and_accept)
         btn_box.addWidget(cancel)
         btn_box.addWidget(ok)
@@ -2019,7 +1922,20 @@ class SettingsDialog(QDialog):
         if not hasattr(self, "dark_btn"):
             return
         on = bool(self.cfg.get("dark_mode", False))
-        self.dark_btn.setText("🌙" if not on else "☀️")
+        image=QPixmap(20,20);image.fill(Qt.GlobalColor.transparent)
+        painter=QPainter(image);painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        colour=QColor(_color_family(self.cfg.get("theme_color","#ff96bb"),on)["text2"])
+        painter.setPen(QPen(colour,1.6));painter.setBrush(Qt.BrushStyle.NoBrush)
+        if on:
+            painter.drawEllipse(QRectF(6,6,8,8))
+            for a,b,c,d in ((10,1,10,3),(10,17,10,19),(1,10,3,10),(17,10,19,10),(3,3,4,4),(16,16,17,17),(3,17,4,16),(16,4,17,3)):
+                painter.drawLine(a,b,c,d)
+        else:
+            from PyQt6.QtGui import QPainterPath
+            outer=QPainterPath();outer.addEllipse(QRectF(3,3,14,14))
+            cut=QPainterPath();cut.addEllipse(QRectF(8,0,13,13))
+            painter.setBrush(colour);painter.setPen(Qt.PenStyle.NoPen);painter.drawPath(outer.subtracted(cut))
+        painter.end();self.dark_btn.setText("");self.dark_btn.setIcon(QIcon(image));self.dark_btn.setIconSize(QSize(20,20))
         self.dark_btn.setToolTip(
             "当前浅色，点击切换到深色模式" if not on
             else "当前深色，点击切换到浅色模式")
@@ -2385,7 +2301,11 @@ class SettingsDialog(QDialog):
     def _refresh_mem_status(self):
         try:
             from .memory import MemoryStore
-            st = MemoryStore().stats()
+            store = MemoryStore()
+            try:
+                st = store.stats()
+            finally:
+                store.close()
             self.mem_status.setText(
                 "记忆库：%d 条事实 / %d 条经历　（%s）"
                 % (st["facts"], st["episodes"], st["path"]))
@@ -2395,7 +2315,11 @@ class SettingsDialog(QDialog):
     def _clear_memory(self):
         try:
             from .memory import MemoryStore
-            MemoryStore().clear()
+            store = MemoryStore()
+            try:
+                store.clear()
+            finally:
+                store.close()
         except Exception:
             pass
         self._refresh_mem_status()
@@ -2638,10 +2562,15 @@ class StatusDialog(QDialog):
         apply_theme(self, self.cfg)
         self.status_provider = status_provider
         lay = QVBoxLayout(self)
+        lay.setContentsMargins(22,20,22,20);lay.setSpacing(16)
+        self.resize(360,340)
+        heading=QLabel("小狗状态");heading.setProperty("role","title");lay.addWidget(heading)
 
         self.state_label = QLabel("—")
+        self.state_label.setProperty("role","muted")
         lay.addWidget(self.state_label)
-        form = QFormLayout()
+        metrics=QFrame();metrics.setObjectName("uiCard")
+        form = QFormLayout(metrics);form.setContentsMargins(18,18,18,18);form.setVerticalSpacing(16)
         self.mood = QProgressBar()
         self.mood.setRange(0, 100)
         self.mood.setFormat("%v")
@@ -2650,13 +2579,16 @@ class StatusDialog(QDialog):
         self.energy.setFormat("%v")
         form.addRow("心情：", self.mood)
         form.addRow("体力：", self.energy)
-        lay.addLayout(form)
+        lay.addWidget(metrics)
 
         grid = QGridLayout()
         b_feed = QPushButton("喂食")
         b_play = QPushButton("玩耍")
         b_chase = QPushButton("追小球")
         b_hide = QPushButton("躲猫猫")
+        b_feed.setProperty("variant","primary")
+        for button in (b_feed,b_play,b_chase,b_hide):
+            button.setMinimumHeight(40)
         b_feed.clicked.connect(self.feed.emit)
         b_play.clicked.connect(self.play.emit)
         b_chase.clicked.connect(self.chase.emit)
@@ -2667,8 +2599,8 @@ class StatusDialog(QDialog):
         grid.addWidget(b_hide, 1, 1)
         lay.addLayout(grid)
 
-        tip = QLabel("状态自动保存在本机小 JSON 里，下次打开还在。")
-        tip.setStyleSheet("color:%s;" % hint_color(self.cfg))
+        tip = QLabel("摸摸头、喂点零食，陪小狗度过今天。")
+        tip.setProperty("role","muted")
         lay.addWidget(tip)
 
         self.timer = self.startTimer(1000)
@@ -2700,11 +2632,13 @@ class ChatDialog(QDialog):
         ch_name = ai_mod.character_display_name(
             (cfg or {}).get("character", "xiaobai"))
         self._char_name = ch_name
-        self.resize(380, 300)
+        self.resize(560, 440)
         lay = QVBoxLayout(self)
+        lay.setContentsMargins(20,18,20,18);lay.setSpacing(14)
+        heading=QLabel("和小狗聊聊");heading.setProperty("role","title");lay.addWidget(heading)
         self.hint = QLabel()
         self.hint.setWordWrap(True)
-        self.hint.setStyleSheet("color:%s;" % hint_color(self.cfg))
+        self.hint.setProperty("role","muted")
         lay.addWidget(self.hint)
         self.view = QTextEdit()
         self.view.setReadOnly(True)
@@ -2714,6 +2648,7 @@ class ChatDialog(QDialog):
         self.input.setPlaceholderText("说点什么…（试试：你好/变小/陪我玩/安静）")
         self.input.returnPressed.connect(self._send)
         self.send_btn = QPushButton("发送")
+        self.send_btn.setProperty("variant","primary")
         self.send_btn.clicked.connect(self._send)
         row.addWidget(self.input)
         row.addWidget(self.send_btn)

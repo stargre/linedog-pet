@@ -42,6 +42,7 @@ class Agent(QObject):
         self.llm = LLMClient(self.cfg)
         self.tools = build_default_registry(app)
         self._run = None
+        self._worker = None
 
     # ---------------- 对外 ----------------
     def available(self):
@@ -63,6 +64,8 @@ class Agent(QObject):
             return None
 
         self._run = {
+            "tool_count": 0,
+            "seen_calls": set(),
             "user": user_text,
             "messages": self._build_messages(user_text, history or []),
             "rounds": 0,
@@ -78,6 +81,7 @@ class Agent(QObject):
 
     def cancel(self):
         self._run = None
+        self._worker = None
         try:
             self.llm.cancel_all()
         except Exception:
@@ -89,7 +93,7 @@ class Agent(QObject):
         if run is None:
             return
         tools = self.tools.specs() if self.cfg.get("agent_enabled", True) else None
-        self.llm.stream_chat(
+        self._worker = self.llm.stream_chat(
             run["messages"],
             tools=tools,
             on_delta=self._on_delta,
@@ -98,6 +102,8 @@ class Agent(QObject):
         )
 
     def _on_delta(self, piece):
+        if self.sender() is not None and self.sender() is not self._worker:
+            return
         run = self._run
         if run is None or not piece:
             return
@@ -110,6 +116,8 @@ class Agent(QObject):
                 pass
 
     def _on_done(self, text, calls):
+        if self.sender() is not None and self.sender() is not self._worker:
+            return
         run = self._run
         if run is None:
             return
@@ -128,6 +136,8 @@ class Agent(QObject):
         self._finish(final, None)
 
     def _on_error(self, msg):
+        if self.sender() is not None and self.sender() is not self._worker:
+            return
         run = self._run
         if run is None:
             return
@@ -167,7 +177,13 @@ class Agent(QObject):
         for call in calls:
             name = call.get("name")
             args = call.get("arguments") or {}
-            ok, payload = self.tools.call(name, args)
+            signature = json.dumps([name,args], sort_keys=True, ensure_ascii=False)
+            if run["tool_count"] >= 8 or signature in run["seen_calls"]:
+                ok, payload = False, {"ok": False, "error": "工具执行总数上限或重复调用"}
+            else:
+                run["tool_count"] += 1
+                run["seen_calls"].add(signature)
+                ok, payload = self.tools.call(name, args)
             note = self._describe(name, args, ok, payload)
             if note and run.get("on_note"):
                 try:
@@ -221,7 +237,7 @@ class Agent(QObject):
         parts = [ai_mod.persona_for(cfg, cfg.get("character"))]
 
         # 环境感知
-        if cfg.get("ai_context", True) and getattr(self.app, "perception", None):
+        if cfg.get("ai_context", True) and cfg.get("perception_enabled", True) and getattr(self.app, "perception", None):
             try:
                 env = self.app.perception.context_text(max_events=4)
                 if env:

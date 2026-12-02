@@ -19,7 +19,7 @@ if getattr(sys, "frozen", False):
 else:
     EXE_DIR = APP_DIR
 CONFIG_NAME = "config.json"
-APP_VERSION = "2.9.0"
+APP_VERSION = "3.1.0"
 APP_NAME = "LineDogPet"
 APP_CN_NAME = "线条小狗狗桌宠"
 # 原作者署名（Apache-2.0 要求保留）；二次开发者请在此追加自己的信息
@@ -56,6 +56,7 @@ def parse_version_tag(tag):
 FPS_PRESETS = {"smooth": 100, "balanced": 80, "normal": 60, "saver": 45}
 
 DEFAULT_CONFIG = {
+    "app_notifications": {},
     # —— 形象 / 显示 ——
     "character": "xiaobai",     # xiaobai=小白 / xiaojimao=小鸡毛
     "size": 150,                # 宠物长边像素
@@ -194,6 +195,10 @@ def _stable_data_dir():
     覆盖安装、或用管理员/普通权限交替运行（可写目录在两处之间跳变）时，
     程序会读到另一个空目录，导致「收藏册/日记更新后清空」。
     """
+    profile_dir = os.environ.get("LINEDOG_DATA_DIR")
+    if profile_dir:
+        os.makedirs(profile_dir, exist_ok=True)
+        return os.path.abspath(profile_dir)
     if DATA_ROOT:
         try:
             os.makedirs(DATA_ROOT, exist_ok=True)
@@ -235,6 +240,8 @@ def _migrate_legacy_data():
     目标目录已存在同名文件时以目标为准，绝不覆盖，避免二次启动把新数据冲掉。
     """
     global _data_migrated
+    if os.environ.get("LINEDOG_DATA_DIR"):
+        return
     if _data_migrated:
         return
     _data_migrated = True
@@ -263,6 +270,8 @@ def _migrate_legacy_data():
 
 
 def _candidate_paths():
+    if os.environ.get("LINEDOG_DATA_DIR"):
+        return [os.path.join(_stable_data_dir(), CONFIG_NAME)]
     # 首选稳定数据目录（更新/换权限后不变）；其次 exe 同级与旧版目录做兼容回退
     paths = [os.path.join(_stable_data_dir(), CONFIG_NAME),
              os.path.join(EXE_DIR, CONFIG_NAME)]
@@ -387,10 +396,13 @@ def load_config():
     try:
         from . import winapi
         _want = bool(cfg.get("autostart", False))
-        if winapi.is_autostart() != _want:
+        if not os.environ.get("LINEDOG_DATA_DIR") and winapi.is_autostart() != _want:
             winapi.set_autostart(_want)
     except Exception:
         pass
+    if not cfg.get("ai_key"):
+        from .credentials import CredentialVault
+        cfg["ai_key"] = CredentialVault(_stable_data_dir(), "local-llm-key").read()
     return cfg
 
 
@@ -398,6 +410,15 @@ def save_config(cfg):
     """原子写入；首选路径写失败时自动改投其它可写候选并记住，
     绝不让"改了不保存"静默发生（桌宠也不能因存配置崩溃）。"""
     global _RESOLVED_CONFIG
+    persisted = dict(cfg)
+    from .credentials import CredentialVault
+    vault = CredentialVault(_stable_data_dir(), "local-llm-key")
+    if not vault.write(str(cfg.get("ai_key") or "")):
+        if cfg.get("ai_key"):
+            import warnings
+            warnings.warn("系统凭据库不可用，配置未保存；API Key 仅保留在内存。")
+            return False
+    persisted["ai_key"] = ""
     path = _config_path()
     paths = [path] + [p for p in _candidate_paths() if p != path]
     for p in paths:
@@ -405,7 +426,7 @@ def save_config(cfg):
             os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
             tmp = p + ".tmp"
             with open(tmp, "w", encoding="utf-8") as fp:
-                json.dump(cfg, fp, ensure_ascii=False, indent=1)
+                json.dump(persisted, fp, ensure_ascii=False, indent=1)
             os.replace(tmp, p)
             _RESOLVED_CONFIG = p   # 下次读写都用这个成功的路径
             return

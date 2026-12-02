@@ -11,6 +11,7 @@ import math
 import time
 import random
 from collections import deque
+from PyQt6 import sip
 
 from PyQt6.QtWidgets import QWidget, QLabel, QApplication
 from PyQt6.QtCore import Qt, QTimer, QPoint, QSize, QRect, pyqtSignal
@@ -270,6 +271,7 @@ class PetWidget(QWidget):
 
         # 气泡必须是独立顶层窗：作为子控件放在父窗口矩形外会被直接裁掉
         self.bubble = BubbleLabel()
+        self.bubble.setTextFormat(Qt.TextFormat.PlainText)
         self.bubble.setWindowFlags(
             Qt.WindowType.FramelessWindowHint
             | Qt.WindowType.WindowStaysOnTopHint
@@ -428,7 +430,7 @@ class PetWidget(QWidget):
         if path == self._last_path and self.movie is not None:
             return
         ground = self._ground_center()
-        movie = QMovie(path)
+        movie = QMovie(path, parent=self)
         # 用默认缓存模式（不要 CacheNone）：桌宠 GIF 多为带透明 + 分帧局部
         # 更新的多帧动画，CacheNone 会破坏帧合成，偶发把帧画在黑底上、颜色错乱。
         movie.jumpToFrame(0)
@@ -455,6 +457,8 @@ class PetWidget(QWidget):
         self.image.setGeometry(0, 0, nw, nh)
 
         def _apply_frame():
+            if sip.isdeleted(self) or sip.isdeleted(self.image):
+                return
             pm = movie.currentPixmap()
             if not pm.isNull():
                 pm.setDevicePixelRatio(ss)

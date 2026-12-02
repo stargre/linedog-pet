@@ -42,6 +42,13 @@ class LLMWorker(QThread):
         self.messages = messages
         self.tools = tools or []
         self.stream = bool(stream) and bool(cfg.get("agent_stream", True))
+        self._response = None
+
+    def cancel(self):
+        self.requestInterruption()
+        if self._response is not None:
+            import threading
+            threading.Thread(target=self._response.close, daemon=True).start()
 
     # ---------------- 主流程 ----------------
     def run(self):
@@ -75,8 +82,13 @@ class LLMWorker(QThread):
         try:
             resp = requests.post(url, headers=headers, json=payload,
                                  stream=self.stream, timeout=(10, 120))
+            self._response = resp
+            if self.isInterruptionRequested():
+                resp.close()
+                return
         except Exception as e:
-            self.failed.emit("连不上 API：%s" % _short(str(e), 80))
+            if not self.isInterruptionRequested():
+                self.failed.emit("连不上 API：%s" % _short(str(e), 80))
             return
 
         if resp.status_code != 200:
@@ -95,7 +107,8 @@ class LLMWorker(QThread):
             else:
                 text, calls = self._read_plain(resp)
         except Exception as e:
-            self.failed.emit("解析回复失败：%s" % _short(str(e), 80))
+            if not self.isInterruptionRequested():
+                self.failed.emit("解析回复失败：%s" % _short(str(e), 80))
             return
         finally:
             try:
@@ -103,13 +116,16 @@ class LLMWorker(QThread):
             except Exception:
                 pass
 
-        self.done.emit(text, calls)
+        if not self.isInterruptionRequested():
+            self.done.emit(text, calls)
 
     # ---------------- 流式解析 ----------------
     def _read_stream(self, resp):
         text_parts = []
         slots = {}
         for raw in resp.iter_lines(decode_unicode=False):
+            if self.isInterruptionRequested():
+                break
             if not raw:
                 continue
             try:
@@ -229,6 +245,6 @@ class LLMClient:
     def cancel_all(self):
         for w in list(self._workers):
             try:
-                w.requestInterruption()
+                w.cancel()
             except Exception:
                 pass
