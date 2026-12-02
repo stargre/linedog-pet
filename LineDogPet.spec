@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""Single-file Windows GUI build. Deliberately excludes all personal data."""
+"""Windows GUI folder build, without boot-time temporary extraction."""
 from pathlib import Path
 
 root = Path(SPECPATH)
@@ -29,7 +29,8 @@ a = Analysis(
 )
 pyz = PYZ(a.pure)
 exe = EXE(
-    pyz, a.scripts, a.binaries, a.datas, [],
+    pyz, a.scripts, [],
+    exclude_binaries=True,
     name="LineDogPet",
     debug=False,
     strip=False,
@@ -37,3 +38,4 @@ exe = EXE(
     console=False,
     icon=str(source / "logo.ico"),
 )
+bundle = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="LineDogPet")

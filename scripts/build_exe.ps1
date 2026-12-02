@@ -11,8 +11,15 @@ try {
         & $python -m pip --disable-pip-version-check --keyring-provider disabled install -r requirements-build.txt
         if ($LASTEXITCODE -ne 0) { throw 'Build dependency installation failed.' }
     }
-    & $python -m PyInstaller --noconfirm --clean LineDogPet.spec
+    # Build into a staging folder; keep the familiar dist\LineDogPet.exe path.
+    $staging = Join-Path $projectRoot 'build\package'
+    & $python -m PyInstaller --noconfirm --clean --distpath $staging LineDogPet.spec
     if ($LASTEXITCODE -ne 0) { throw 'EXE build failed.' }
+    $bundle = Join-Path $staging 'LineDogPet'
+    $distribution = Join-Path $projectRoot 'dist'
+    New-Item -ItemType Directory -Path $distribution -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $bundle '_internal') -Destination $distribution -Recurse -Force
+    Copy-Item -LiteralPath (Join-Path $bundle 'LineDogPet.exe') -Destination (Join-Path $distribution 'LineDogPet.exe') -Force
     if (-not $SkipVerify) {
         & $python tests\exe_smoke.py dist\LineDogPet.exe
         if ($LASTEXITCODE -ne 0) { throw 'EXE verification failed.' }

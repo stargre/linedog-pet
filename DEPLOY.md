@@ -12,7 +12,7 @@ py -3.12 -m venv .venv
 
 ## Windows EXE
 
-已打包时直接双击 `dist\LineDogPet.exe`。它是单文件 GUI 程序，包含 Python、Qt 和内置小狗素材，运行时不需要另装 Python，也不会弹出启动命令行。可将这个 EXE 单独复制到其他文件夹运行。
+已打包时直接双击 `dist\LineDogPet.exe`。它是 GUI 程序，包含 Python、Qt 和内置小狗素材，运行时不需要另装 Python，也不会弹出启动命令行。**请保留旁边的 `_internal` 文件夹；移动程序时整个 `dist` 文件夹一起复制，也可以为 EXE 创建桌面快捷方式。**
 
 自己构建：双击项目根目录的 `build_exe.bat`，或执行：
 
@@ -24,7 +24,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\build_exe.ps1
 
 构建仅收集程序、四组内置素材、图标、主题 SVG 和通知 PowerShell 脚本；不打包本机配置、密钥、数据库、运行日志或用户插件。`build/` 和 `dist/` 均由 Git 忽略；仓库保存可复现的构建配置，EXE 在本机生成。
 
-EXE 与源码版本共用原有存档位置（默认 `D:\LineDogPet`），也共用单实例限制；切换前先从托盘退出旧桌宠，再启动 EXE。单文件启动时会先将运行文件展开到临时目录，首次启动可能稍慢。开机自启已有冻结程序路径支持；如旧设置指向 Python，使用 EXE 启动后在设置里重新关闭、开启一次自启即可。
+EXE 与源码版本共用原有存档位置（默认 `D:\LineDogPet`），也共用单实例限制；切换前先从托盘退出旧桌宠，再启动 EXE。当前使用文件夹打包，直接读取旁边 `_internal` 内的运行文件，无需启动时解压到系统临时目录，修复原单文件版无法创建临时目录而打不开的问题。开机自启已有冻结程序路径支持；如旧设置指向 Python，使用 EXE 启动后在设置里重新关闭、开启一次自启即可。
 
 验证命令（必须先构建）：
 
@@ -32,6 +32,6 @@ EXE 与源码版本共用原有存档位置（默认 `D:\LineDogPet`），也共
 & .\.venv\Scripts\python.exe tests\exe_smoke.py dist\LineDogPet.exe
 ```
 
-此命令检查 Windows GUI 子系统，并从无源码的工作目录启动真实 EXE，验证 Qt、GIF、Bongo 素材、通知脚本、凭据库、专注奖励、喂食与存档。结果位于 `.test-artifacts/exe-report.json`，预览位于 `.test-artifacts/exe-panel.png`。诊断不会连接用户 AI 服务或改动正常使用的存档。
+此命令保留正常的 TEMP/TMP 环境，检查 Windows GUI 子系统与依赖目录，并从无源码的工作目录启动真实 EXE，验证 Qt、GIF、Bongo 素材、通知脚本、凭据库、专注奖励、喂食与存档。结果位于 `.test-artifacts/exe-report.json`，预览位于 `.test-artifacts/exe-panel.png`。诊断不会连接用户 AI 服务或改动正常使用的存档。
 
 旧双人空间的实现、启动脚本和文档均已归档到 legacy/paired_v3，不再是当前运行方案。

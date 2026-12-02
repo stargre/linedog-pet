@@ -4,7 +4,7 @@
 当前电脑路径为 D:\deepseek-harness\items\LineDogPet。
 当前版本 **V3.2 专注陪伴与喂食成长**：右键小狗或托盘 → **专注与成长…**，开启专注计时，与小狗一起获得经验和零食。
 支持暂停/继续、5 分钟休息、完成记录、等级和亲密度；详细规则见 [专注与成长](docs/FOCUS_GROWTH.md)。
-支持单文件 EXE：已有产物时双击 `dist/LineDogPet.exe`；自行构建可双击 `build_exe.bat`，见 [打包说明](DEPLOY.md#windows-exe)。
+支持 EXE：已有产物时双击 `dist/LineDogPet.exe`，保留旁边的 `_internal` 依赖文件夹；自行构建可双击 `build_exe.bat`，见 [打包说明](DEPLOY.md#windows-exe)。
 保留 V3.1 本机应用消息提醒，已移除双人空间、配对、服务器连接与远程 Agent 工具。
 可识别 QQ、TIM、微信等选定应用的通知、未读变化和请求注意信号，只通过小狗原有气泡提醒。
 通知提供名字时显示“张三给你发来了一条消息”；微信可另行启用本地未读会话名称识别。

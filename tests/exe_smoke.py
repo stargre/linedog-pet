@@ -18,6 +18,12 @@ def main():
         assert not name.endswith((".db", ".db-wal", ".db-shm", ".log")), name
         assert name.rsplit("/", 1)[-1] != "config.json", name
         assert "notification-runtime/" not in name, name
+    internal = executable.parent / "_internal"
+    assert internal.is_dir(), "The EXE must ship with its _internal folder"
+    for path in internal.rglob("*"):
+        if path.is_file():
+            assert path.suffix.lower() not in (".db", ".db-wal", ".db-shm", ".log"), path
+            assert path.name.lower() != "config.json", path
     with executable.open("rb") as fp:
         fp.seek(0x3C)
         pe_offset = struct.unpack("<I", fp.read(4))[0]
@@ -26,9 +32,9 @@ def main():
     artifacts = ROOT / ".test-artifacts"
     artifacts.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="exe-", dir=artifacts) as folder:
-        # Keep extraction inside the writable isolated profile too. Restricted
-        # build hosts may not permit executable bootloaders to use system TEMP.
-        env = dict(os.environ, LINEDOG_DATA_DIR=folder, TEMP=folder, TMP=folder)
+        # Preserve the normal TEMP/TMP environment. Changing those hid a real
+        # single-file bootloader failure in the previous packaging check.
+        env = dict(os.environ, LINEDOG_DATA_DIR=folder)
         env.pop("PYTHONPATH", None)
         env.pop("PYTHONHOME", None)
         env.pop("QT_QPA_PLATFORM", None)
