@@ -4,6 +4,8 @@ cd /d "%~dp0"
 if errorlevel 1 exit /b 1
 ".venv\Scripts\python.exe" tests\menu_smoke.py
 if errorlevel 1 exit /b 1
+".venv\Scripts\python.exe" tests\focus_smoke.py
+if errorlevel 1 exit /b 1
 ".venv\Scripts\python.exe" tests\notifications_e2e.py
 if errorlevel 1 exit /b 1
 ".venv\Scripts\python.exe" tests\wechat_names_e2e.py

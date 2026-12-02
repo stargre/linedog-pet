@@ -178,6 +178,8 @@ class PetApp(QObject):
         self._save_timer.timeout.connect(self.save)
 
         self.pet.locked = False
+        from .focus import FocusController
+        self.focus = FocusController(self)
         self._build_tray()
         self._build_timers()
         self._build_clipboard()
@@ -314,6 +316,7 @@ class PetApp(QObject):
         menu.addAction(self.act_visibility)
         menu.addAction(act_settings)
         menu.addAction("应用消息提醒…", self.notifications.open)
+        menu.addAction("专注与成长…", self.focus.open)
         menu.addAction(act_status)
         menu.addSeparator()
 
@@ -483,6 +486,7 @@ class PetApp(QObject):
         menu.addAction("设置…", self.open_settings)
         menu.addAction("AI 对话…", self.open_chat)
         menu.addAction("应用消息提醒…", self.notifications.open)
+        menu.addAction("专注与成长…", self.focus.open)
         menu.addSeparator()
         menu.addAction("喂食", self.feed)
         menu.addAction("玩耍", self.play)
@@ -887,7 +891,7 @@ class PetApp(QObject):
         self._sync_cursor_light()
 
         # 2) 闲置睡眠
-        if sense_on and self.cfg.get("sense_idle") and not self._fs:
+        if sense_on and self.cfg.get("sense_idle") and not self._fs and not self.focus.model.focusing:
             threshold = 150 if self.pet.night else 180
             if idle >= 600:
                 level = 2
@@ -923,7 +927,10 @@ class PetApp(QObject):
             self.pet.set_cpu_factor(1.0)
 
         # 4) 前台窗口：写代码安静陪伴（浏览器偷看已移除）
-        if sense_on and self.cfg.get("sense_window") and fg and not self._fs \
+        if self.focus.model.focusing:
+            if not self._fs:
+                self.pet.set_companion("code")
+        elif sense_on and self.cfg.get("sense_window") and fg and not self._fs \
                 and self._sleep_level == 0:
             kind = self._classify(fg)
             if kind == "code":
@@ -1100,6 +1107,8 @@ class PetApp(QObject):
     # ---------------- 随机闲逛 ----------------
     def _maybe_roam(self):
         """空闲静置时随机走到桌面空白处，不打断手势/动画/避让。"""
+        if self.focus.model.focusing:
+            return
         now = time.time()
         if now < self._next_roam_at:
             return
@@ -1177,9 +1186,14 @@ class PetApp(QObject):
 
     # ---------------- 喂养 / 游戏 ----------------
     def feed(self):
+        grew = self.focus.model.feed()
         self.cfg["energy"] = min(100.0, self.cfg["energy"] + 35)
         self.cfg["mood"] = min(100.0, self.cfg["mood"] + 8)
         self.pet.feed()
+        if grew:
+            self.pet.show_bubble(f"零食好香！经验 +15，亲密度 +3 · Lv.{self.focus.model.level}")
+            self.save()
+        self.focus.changed.emit()
         self._save_timer.start()
 
     def play(self):
@@ -1273,7 +1287,7 @@ class PetApp(QObject):
 
     def _refresh_open_panel_themes(self):
         from .panels import apply_theme
-        for panel in (self.chat,self.status_dlg,self.notifications.window):
+        for panel in (self.chat,self.status_dlg,self.notifications.window,self.focus.window):
             if panel is not None:
                 if hasattr(panel,"refresh_theme"):
                     panel.refresh_theme()
@@ -1710,6 +1724,7 @@ class PetApp(QObject):
             pass
 
     def quit_app(self):
+        self.focus.close()
         self.notifications.close()
         self.save()
         self._save_chat()
