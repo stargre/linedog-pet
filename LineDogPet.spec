@@ -18,6 +18,12 @@ for folder, pattern in (("smartpet/ui_assets", "*.svg"),
 for path in sorted((source/'resources').rglob('*')):
     if path.is_file() and path.suffix.lower() in ('.json','.svg','.png','.wav'):
         datas.append((str(path),str(path.parent.relative_to(source))))
+kb=root/'linedog_character_kb'
+for folder in ('profiles','knowledge','dialogues','behaviors'):
+    for path in sorted((kb/folder).glob('*')):
+        if path.suffix in ('.json','.jsonl'):
+            datas.append((str(path),f'linedog_character_kb/{folder}'))
+datas.append((str(kb/'manifest.json'),'linedog_character_kb'))
 
 a = Analysis(
     [str(source / "智能桌宠.py")],

@@ -755,6 +755,11 @@ class SettingsDialog(QDialog):
         self.ai_model = QLineEdit()
         self.ai_model.setPlaceholderText("deepseek-chat")
         self.ai_ctx = QCheckBox("把本地状态（时段/CPU/在写代码等）作为对话上下文")
+        self.character_options=[]
+        for key,title in [('character_knowledge','使用内置角色性格资料（固定品种与好友关系始终保留）'),('character_lore','按话题检索世界书'),('character_examples','检索少量风格示例（不执行示例操作）')]:
+            checkbox=QCheckBox(title);checkbox.setChecked(bool(self.cfg.get(key,True)))
+            v4.addWidget(checkbox);self.character_options.append((key,checkbox))
+        v4.addWidget(QLabel('自定义人设作为表达偏好保留；内置角色的品种与好友关系优先。资料为非官方开发知识库。'))
         self.ai_persona_box = QPlainTextEdit()
         self.ai_persona_box.setFixedHeight(100)
         self.ai_persona_box.setPlaceholderText(
@@ -2498,6 +2503,7 @@ class SettingsDialog(QDialog):
         c["ai_key"] = self.ai_key.text().strip()
         c["ai_model"] = self.ai_model.text().strip()
         c["ai_context"] = self.ai_ctx.isChecked()
+        for key,checkbox in self.character_options:c[key]=checkbox.isChecked()
         c["ai_personas"] = self._collect_personas()
         c["agent_enabled"] = self.agent_on.isChecked()
         c["agent_stream"] = self.agent_stream.isChecked()

@@ -56,6 +56,9 @@ def parse_version_tag(tag):
 FPS_PRESETS = {"smooth": 100, "balanced": 80, "normal": 60, "saver": 45}
 
 DEFAULT_CONFIG = {
+    "character_knowledge": True,
+    "character_lore": True,
+    "character_examples": True,
     "focus_quiet": True,
     "focus_distraction": False,
     "focus_growth": {},

@@ -113,7 +113,7 @@ def _tool_say(app):
         app.pet.show_bubble(text, 5000)
         return {"ok": True, "said": text}
     return Tool(
-        "say", "在桌面上让小狗冒出一句话气泡（最直接的对用户输出方式）。",
+        "say", "仅在用户明确要求显示额外气泡时使用。普通聊天与身份问答直接回复文字。",
         {"type": "object",
          "properties": {"text": {"type": "string", "description": "要说的话，30 字以内"}},
          "required": ["text"]},

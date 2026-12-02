@@ -432,7 +432,8 @@ class PetApp(QObject):
     def _greet(self):
         if not self.pet.isVisible():
             return
-        self.pet.show_bubble("汪！今天也要加油呀~", 3200)
+        from .characters import get_manager
+        self.pet.show_bubble(get_manager().greeting(self.cfg.get("character","xiaobai")), 3200)
 
     # ---------------- v1.3.0 功能辅助 ----------------
     def _pet_say(self, text, force=False):
@@ -1463,13 +1464,9 @@ class PetApp(QObject):
                 history = []
             for role, text in history:
                 dlg.add_msg(role, text)
-            ai_seed = []
-            for role, text in history:
-                if role == "user":
-                    ai_seed.append({"role": "user", "content": text})
-                elif role == "pet":
-                    ai_seed.append({"role": "assistant", "content": text})
-            self.ai_history = ai_seed[-8:]
+            # Legacy persisted rows have no character identity. Display them,
+            # but never relabel another dog's old words as this dog's history.
+            self.ai_history = []
             dlg.message_added.connect(self._on_chat_msg)
             dlg.submitted.connect(self.handle_chat)
             dlg.finished.connect(self._chat_closed)
@@ -1531,7 +1528,7 @@ class PetApp(QObject):
         # Agent 路径：感知 + 记忆 + 工具调用 + 流式输出
         self.chat.set_busy(True)
         self.chat.start_reply()
-        self.ai_history.append({"role": "user", "content": text})
+        self.ai_history.append({"role": "user", "content": text, "character_id": self.cfg.get("character","xiaobai")})
         run = self.agent.run(
             text,
             history=self.ai_history[:-1],
@@ -1548,7 +1545,7 @@ class PetApp(QObject):
         text = (text or "").strip()
         self.chat.finish_reply(text)
         if text:
-            self.ai_history.append({"role": "assistant", "content": text})
+            self.ai_history.append({"role": "assistant", "content": text, "character_id": self.cfg.get("character","xiaobai")})
             if len(self.ai_history) > 8:
                 self.ai_history = self.ai_history[-8:]
             short = text if len(text) <= 40 else text[:40] + "…"
@@ -1577,7 +1574,7 @@ class PetApp(QObject):
             worker.cfg = None
             worker.context_text = None
             worker.user_text = None
-        self.ai_history.append({"role": "assistant", "content": text})
+        self.ai_history.append({"role": "assistant", "content": text, "character_id": self.cfg.get("character","xiaobai")})
         if len(self.ai_history) > 8:  # 从 12 条缩到 8 条，少占内存
             self.ai_history = self.ai_history[-8:]
         if self.chat:

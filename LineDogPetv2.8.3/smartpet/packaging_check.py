@@ -48,6 +48,13 @@ def run():
             assert pet_app.pet.movie is not None and pet_app.pet.movie.isValid(), "Pet movie"
             assert "xiaojimao" in pet_app.assets.characters(), "Second pet assets"
             assert type(CredentialVault.backend()).__name__ == "WinVaultKeyring", "Credential backend"
+            from .characters import CharacterManager,PromptBuilder
+            manager=CharacterManager()
+            assert not manager.errors, manager.errors
+            assert len(manager.dialogues)==376 and len(manager.lore)==40
+            assert '马尔济斯犬' in PromptBuilder(manager).character({'character':'xiaobai'},'你是谁')
+            assert not (manager.root/'eval').exists() if getattr(sys,'frozen',False) else True
+            report['character_knowledge']={'dialogues':len(manager.dialogues),'lore':len(manager.lore),'version':manager.manifest['version']}
             pet_app.focus.open()
             panel = pet_app.focus.window
             qapp.processEvents()

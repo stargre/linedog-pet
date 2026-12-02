@@ -371,7 +371,9 @@ class HomePanel(QWidget):
             try:self.interact_furniture(random.choice(candidates)['instance_id']);return
             except ValueError:pass
         if self.app.focus.model.focusing:self.pet.set_action('work');return
-        if furniture and random.random()<.45:
+        # Local personality preference changes pacing, never resource rules.
+        playful=self.app.cfg.get('character')=='xiaobai'
+        if furniture and random.random()<(.6 if playful else .35):
             try:self.interact_furniture(random.choice(furniture)['instance_id']);return
             except ValueError:pass
         legal=[(x,y) for y in range(2,self.definition.height-2) for x in range(2,self.definition.width-2) if (x,y) not in self.blocked()]

@@ -74,7 +74,8 @@ class FocusController(QObject):
             self.app.pet.sleeping = False
             if not self.app._fs and self.app.pet.is_free():
                 self.app.pet.set_state(HAPPY, 2400)
-            self.app._pet_say(f"完成 {event['minutes']:g} 分钟！爪爪币 +{event['coin']}，经验 +{event['xp']}，零食 +{event['snacks']}～",force=True)
+            lead={'xiaobai':'嘿嘿，这轮完成啦！','xiaojimao':'这一轮完成了，慢慢休息吧。','duo':'小白：完成啦！小鸡毛：休息一下吧。'}.get(self.app.cfg.get('character'),'专注完成。')
+            self.app._pet_say(lead+f" 完成 {event['minutes']:g} 分钟，爪爪币 +{event['coin']}，经验 +{event['xp']}，零食 +{event['snacks']}～",force=True)
         elif kind == "interrupted":
             self.app._pet_say("计时已暂停，回来后在专注面板继续吧～")
         elif kind == 'rested':

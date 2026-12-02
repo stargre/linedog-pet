@@ -1,0 +1,27 @@
+{
+  "knowledge_commit": "dc35ab754abed1fd4f7ba64b5eaa3479701658d2",
+  "structure_validation": "PASS --require-schemas",
+  "unit_tests": 81,
+  "menu_tests": 11,
+  "focus_gui": 1,
+  "life_gui": 1,
+  "notifications_e2e": 1,
+  "wechat_names_e2e": 1,
+  "total": 96,
+  "persona_eval_subtests": 48,
+  "subtests_counted_twice": false,
+  "exe": {
+    "ok": true,
+    "frozen": true,
+    "errors": [],
+    "character_knowledge": {
+      "dialogues": 376,
+      "lore": 40,
+      "version": "1.0.0"
+    }
+  },
+  "live_agent_cases": 48,
+  "live_runtime_probes": 4,
+  "native_test_log_note": "原生 UI 测试额外输出 can't open file for write !；全部断言和进程退出码均通过。",
+  "eval_sha256": "f009b3e1cef25ad187fbd1c085704fa29c0f3371d744a11ceaa36d4580775e99"
+}

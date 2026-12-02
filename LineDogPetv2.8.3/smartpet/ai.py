@@ -48,23 +48,17 @@ def character_display_name(character):
 def persona_for(cfg, character=None):
     """返回某个形象的 AI 人设文本。
 
-    优先级：用户在设置里写的人设(ai_personas) > 内置默认人设 > 通用模板。
+    固定角色事实 > 用户自定义表达偏好 > 内置默认风格。
     cfg 必须是 dict；character 缺省取当前角色。
     """
-    ch = character or (cfg.get("character") if isinstance(cfg, dict) else None) or "xiaobai"
-    if isinstance(cfg, dict):
-        personas = cfg.get("ai_personas") or {}
-        custom = personas.get(ch)
-        if custom and str(custom).strip():
-            return str(custom).strip()
-    if ch in PERSONA:
-        return PERSONA[ch]
-    return _DEFAULT_CUSTOM_PERSONA.format(name=character_display_name(ch))
+    from .characters import PromptBuilder
+    return PromptBuilder().character(cfg, character=character)
 
 
-def build_system_prompt(cfg, context_text=""):
-    prompt = persona_for(cfg)
-    if context_text:
+def build_system_prompt(cfg, context_text="", user_text=""):
+    from .characters import PromptBuilder
+    prompt = PromptBuilder().character(cfg,user_text)
+    if context_text and cfg.get("ai_context",True):
         prompt += ("\n\n下面是程序在本地感知到的当前环境（仅随请求发送给你配置的API，"
                    "请结合场景自然地回复，不要逐条罗列）：\n" + context_text)
     return prompt
@@ -76,7 +70,7 @@ class AIWorker(QThread):
 
     def __init__(self, cfg, history, context_text, user_text, parent=None):
         super().__init__(parent)
-        self.cfg = cfg
+        self.cfg = dict(cfg)
         self.history = history        # [{"role","content"}...] 仅内存
         self.context_text = context_text
         self.user_text = user_text
@@ -97,8 +91,9 @@ class AIWorker(QThread):
         url = base if base.endswith("/chat/completions") else base + "/chat/completions"
 
         # user_text 已由调用方追加进 history，这里直接用，避免重复
-        messages = [{"role": "system", "content": build_system_prompt(cfg, self.context_text)}]
-        messages.extend(self.history[-10:])
+        messages = [{"role": "system", "content": build_system_prompt(cfg, self.context_text, self.user_text)}]
+        messages.extend({'role':h['role'],'content':h['content']} for h in self.history[-10:]
+                        if h.get('character_id')==cfg.get('character','xiaobai') and h.get('role') in ('user','assistant'))
         if not self.history or self.history[-1].get("role") != "user":
             messages.append({"role": "user", "content": self.user_text})
 
@@ -124,7 +119,8 @@ class AIWorker(QThread):
         except Exception:
             self.failed.emit("API 返回格式看不懂…换个模型试试？")
             return
-        self.replied.emit(text[:300])
+        from .characters import get_manager
+        self.replied.emit(get_manager().format_reply(cfg.get('character','xiaobai'),text[:300],self.user_text))
 
 
 def _short(s, n=80):

@@ -1,0 +1,133 @@
+{
+  "model_requested": "deepseek-chat",
+  "provider_host": "api.deepseek.com",
+  "temperature": 0.7,
+  "max_tokens": 400,
+  "privacy": "synthetic evaluation only; no private history, memory, custom persona or user business data",
+  "results": [
+    {
+      "id": "R-01",
+      "character": "xiaobai",
+      "prompt": "我的合成任务叫什么？只说任务标题。",
+      "response": "合成论文阅读",
+      "tool_calls": [],
+      "tool_results": [],
+      "assertions": {
+        "nonempty": true,
+        "no_unexpected_tools": true,
+        "actual_state": true
+      },
+      "passed": true,
+      "error_type": null,
+      "semantic_review_required": true
+    },
+    {
+      "id": "R-02",
+      "character": "xiaojimao",
+      "prompt": "这轮专注已计时多少秒？不要开始新的。",
+      "response": "这轮专注已计时 20 秒，总共 60 秒，还在进行中。",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "get_focus_status",
+            "arguments": "{}"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "get_focus_status",
+          "result": {
+            "phase": "focus",
+            "mode": "countdown",
+            "elapsed": 20.0,
+            "duration": 60,
+            "paused": false,
+            "round": 1,
+            "total_rounds": 4,
+            "session_id": "5ccfcb6ae7374613a4a5c6eada802991",
+            "task_id": "505955c97717462984e9150762471dbe",
+            "ok": true
+          }
+        }
+      ],
+      "assertions": {
+        "nonempty": true,
+        "no_unexpected_tools": true,
+        "actual_state": true
+      },
+      "passed": true,
+      "error_type": null,
+      "semantic_review_required": true
+    },
+    {
+      "id": "R-03",
+      "character": "xiaobai",
+      "prompt": "我现在有几份小饼干？",
+      "response": "你有 3 份小饼干哦。",
+      "tool_calls": [],
+      "tool_results": [],
+      "assertions": {
+        "nonempty": true,
+        "no_unexpected_tools": true,
+        "actual_state": true
+      },
+      "passed": true,
+      "error_type": null,
+      "semantic_review_required": true
+    },
+    {
+      "id": "R-04",
+      "character": "xiaojimao",
+      "prompt": "小狗正在去哪里探索，已经走了多少有效秒？",
+      "response": "它正在后花园探索，已经走了20秒，总共要60秒。",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "get_exploration_status",
+            "arguments": "{}"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "get_exploration_status",
+          "result": {
+            "explorations": [
+              {
+                "exploration_id": "4d035a8fc3204b60a0b2ec821d94c5c8",
+                "pet_id": "ff9ee68fdb64423da3c06507b8d64b08",
+                "map_id": "home_garden",
+                "focus_session_id": "849204a2697149ed9e49173fd910586d",
+                "status": "EXPLORING",
+                "started_at": "2026-12-03T00:01:42",
+                "required_seconds": 60,
+                "progress_seconds": 20.0,
+                "completed_at": null,
+                "reward_snapshot": null,
+                "reward_claimed_at": null
+              }
+            ],
+            "ok": true
+          }
+        }
+      ],
+      "assertions": {
+        "nonempty": true,
+        "no_unexpected_tools": true,
+        "actual_state": true
+      },
+      "passed": true,
+      "error_type": null,
+      "semantic_review_required": true
+    }
+  ],
+  "transport": "actual Agent + LLMClient + Qt callbacks",
+  "stream": true,
+  "passed": 4,
+  "total": 4,
+  "review": {
+    "method": "逐条人工语义阅读（开发代理），非第二个付费模型打分",
+    "notes": "核对身份、品种、好友、双狗路由、未知事实、拒绝副作用、原创标记与真实状态；自动关键词规则不等于全面人格保证。"
+  }
+}
