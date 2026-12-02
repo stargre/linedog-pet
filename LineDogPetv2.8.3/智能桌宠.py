@@ -40,6 +40,9 @@ def _single_instance():
 
 def main():
     _setup_crash_log()
+    if "--self-test" in sys.argv:
+        from smartpet.packaging_check import run
+        sys.exit(run())
     if not _single_instance():
         sys.exit(0)
     from smartpet.app import main as app_main

@@ -45,3 +45,8 @@ ui-cache/
 debug.log
 smartpet_sounds/
 LineDogPetv2.8.3/notification-runtime/
+
+# Packaged application and PyInstaller intermediate files
+/build/
+/dist/
+/pip-*/
