@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""测试公共引导：把 LineDogPetv2.8.3 加进 sys.path，并给 Qt 用 offscreen。"""
+"""测试公共引导：把 src 加进 sys.path，并给 Qt 用 offscreen。"""
 import os
 import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_ROOT = os.path.join(ROOT, "LineDogPetv2.8.3")
-TEST_ROOT = os.path.join(ROOT, '.test-artifacts')
+APP_ROOT = os.path.join(ROOT, "src")
+TEST_ROOT = os.path.join(ROOT, 'artifacts/tests')
 os.makedirs(TEST_ROOT,exist_ok=True)
 tempfile.tempdir = TEST_ROOT
 

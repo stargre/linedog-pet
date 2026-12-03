@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'LineDogPetv2.8.3'))
+sys.path.insert(0,str(ROOT/'src'))
 
 
 def checks(case,text,calls):
@@ -59,7 +59,7 @@ def main():
         config_path=Path(config_module._config_path())
         credential_profile=config_module._stable_data_dir()
     raw=json.loads(config_path.read_text(encoding='utf-8'))
-    key=raw.get('ai_key') or CredentialVault(credential_profile,'local-llm-key').read()
+    key=raw.get('ai_key') or (CredentialVault(credential_profile,'local-llm-key').read() if args.profile else config_module.read_ai_key())
     if not key:raise SystemExit('No configured credential available')
     base=raw.get('ai_base','').rstrip('/');model=raw.get('ai_model')
     url=base if base.endswith('/chat/completions') else base+'/chat/completions'

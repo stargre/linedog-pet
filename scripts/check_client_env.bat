@@ -8,7 +8,7 @@ if not exist "%PY%" (
 "%PY%" -c "import PyQt6.QtWidgets, requests, jsonschema, keyring" >nul 2>&1
 if errorlevel 1 (
   echo [ERROR] Missing client dependencies. Run from the project folder:
-  echo .venv\Scripts\python.exe -m pip install --no-cache-dir -r requirements-dev.txt
+  echo .venv\Scripts\python.exe -m pip install --no-cache-dir -r requirements/runtime.txt
   echo Then retry this launcher. Use debug_start.bat to see full errors.
   exit /b 1
 )

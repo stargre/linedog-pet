@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 import unittest
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"LineDogPetv2.8.3"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 from smartpet.notifications.model import NotificationPolicy,clean_apps,notification_sender
 from smartpet.notifications.tray_pixels import BlinkPolicy
 

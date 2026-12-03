@@ -52,3 +52,8 @@ LineDogPetv2.8.3/notification-runtime/
 /dist-*/
 focus_growth-v3-backup.json
 /pip-*/
+
+# Organized local-only data and generated artifacts
+/artifacts/
+/data/
+/pets/

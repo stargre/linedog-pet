@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    executable = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "dist/LineDogPet.exe").resolve()
+    executable = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "artifacts/release/LineDogPet/LineDogPet.exe").resolve()
     from PyInstaller.archive.readers import CArchiveReader
     for entry in CArchiveReader(str(executable)).toc:
         name = entry.replace("\\", "/").lower()
@@ -29,7 +29,7 @@ def main():
         pe_offset = struct.unpack("<I", fp.read(4))[0]
         fp.seek(pe_offset + 4 + 20 + 68)
         assert struct.unpack("<H", fp.read(2))[0] == 2, "EXE must use Windows GUI subsystem"
-    artifacts = ROOT / ".test-artifacts"
+    artifacts = ROOT / "artifacts/tests"
     artifacts.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="exe-", dir=artifacts) as folder:
         # Preserve the normal TEMP/TMP environment. Changing those hid a real

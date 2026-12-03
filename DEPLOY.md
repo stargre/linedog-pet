@@ -1,43 +1,55 @@
-# 本地安装与运行
+# 安装、启动与分发
 
-当前版本不需要部署服务器。安装和 QQ/微信应用提醒设置详见 [本机应用消息提醒教程](docs/APP_NOTIFICATIONS.md)。
+## 普通用户：源码运行
 
-```powershell
-Set-Location "D:\deepseek-harness\items\LineDogPet"
-py -3.12 -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install --no-cache-dir -r requirements-dev.txt
-```
+需要 Windows 和 Python 3.12（64 位），推荐从 python.org 安装并启用 Python Launcher。下载整个项目 ZIP 后解压到任意可写目录，可包含空格和中文，不需要放到 D 盘或开发者的固定路径。
 
-已有环境无需重复创建。源码方式可双击 启动桌宠.bat；打不开时运行 debug_start.bat。
+双击 start.bat：检测 Python → 创建项目 .venv → 安装 requirements/runtime.txt → 检查 Qt/网络/Schema/凭据库 → 无控制台启动 src/launch.py。首次需要网络下载依赖，以后直接启动。启动桌宠.bat 是兼容入口。
 
-## Windows EXE
-
-V4.0 本次产物为 `dist-v4\LineDogPet.exe`。保留旁边 `_internal` 文件夹。先退出旧桌宠再运行；本次开发没有自动升级正式存档。
-
-不覆盖旧 EXE 的构建命令：`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\build_exe.ps1 -SkipInstall -OutputDirectory dist-v4`。需要安装构建依赖时去掉 `-SkipInstall`。V4 无新增第三方运行依赖，音频使用既有 PyQt6 的 QtMultimedia。
-
-V4 默认数据根目录沿用原程序，新增 `life.db` 和迁移前的 `focus_growth-v3-backup.json`。详见 [迁移说明](docs/DATA_MIGRATION.md)。构建缓存与产物限制在项目内；业务验证使用独立配置，不覆盖个人数据。
-
-已打包时直接双击 `dist\LineDogPet.exe`。它是 GUI 程序，包含 Python、Qt 和内置小狗素材，运行时不需要另装 Python，也不会弹出启动命令行。**请保留旁边的 `_internal` 文件夹；移动程序时整个 `dist` 文件夹一起复制，也可以为 EXE 创建桌面快捷方式。**
-
-自己构建：双击项目根目录的 `build_exe.bat`，或执行：
+命令行等价操作：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\build_exe.ps1
+python run.py --setup-only
+python run.py --check
+python run.py
 ```
 
-首次构建需要网络下载 `requirements-build.txt` 中的依赖。脚本随后使用 `LineDogPet.spec` 打包，再自动运行独立存档的 EXE 验证。已有构建依赖时可传 `-SkipInstall`。
+setup.bat 只准备环境，不启动；debug_start.bat 保留控制台错误。缺少 Python 时会明确提示安装 Python 3.12，缺少源码/素材时会提示缺少哪些目录。网络安装失败保留环境，可再次执行 setup.bat 重试。AI 不开启也能使用宠物、专注和家园。
 
-构建仅收集程序、四组内置素材、图标、主题 SVG 和通知 PowerShell 脚本；不打包本机配置、密钥、数据库、运行日志或用户插件。`build/` 和 `dist/` 均由 Git 忽略；仓库保存可复现的构建配置，EXE 在本机生成。
+requirements/runtime.txt 固定了 Windows / Python 3.12 验证使用的直接及传递依赖；runtime.in 是维护用兼容范围。dev.txt 和 build.txt 分别服务于开发和 PyInstaller，普通用户不必安装构建依赖。
 
-EXE 与源码版本共用原有存档位置（默认 `D:\LineDogPet`），也共用单实例限制；切换前先从托盘退出旧桌宠，再启动 EXE。当前使用文件夹打包，直接读取旁边 `_internal` 内的运行文件，无需启动时解压到系统临时目录，修复原单文件版无法创建临时目录而打不开的问题。开机自启已有冻结程序路径支持；如旧设置指向 Python，使用 EXE 启动后在设置里重新关闭、开启一次自启即可。
+## 普通用户：EXE 运行
 
-验证命令（必须先构建）：
+获得完整发布文件夹后，双击 LineDogPet.exe，不需要 Python。必须同时保留 _internal 文件夹，复制或压缩分发整个文件夹。不能只发送一个 EXE。
+
+本机最新构建位于 artifacts/release/LineDogPet。旧版构建归档于 artifacts/archive，避免误启动过期 EXE。GitHub 源码 ZIP 不包含本机的构建产物。
+
+## 开发者构建
+
+先执行 setup.bat，再双击 build_exe.bat。命令行：
 
 ```powershell
-& .\.venv\Scripts\python.exe tests\exe_smoke.py dist\LineDogPet.exe
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build_exe.ps1
 ```
 
-此命令保留正常的 TEMP/TMP 环境，检查 Windows GUI 子系统与依赖目录，并从无源码的工作目录启动真实 EXE，验证 Qt、GIF、Bongo 素材、通知脚本、凭据库、专注奖励、喂食与存档。结果位于 `.test-artifacts/exe-report.json`，预览位于 `.test-artifacts/exe-panel.png`。诊断不会连接用户 AI 服务或改动正常使用的存档。
+已有构建环境可加 -SkipInstall。输出默认为 artifacts/release/LineDogPet，构建中间文件位于 artifacts/build。脚本把完整新分发目录放到输出位置；如已有有效的旧分发目录，会先整体归档，而不是把旧素材与新素材合并。请先退出正在使用该分发目录的程序。
 
-旧双人空间的实现、启动脚本和文档均已归档到 legacy/paired_v3，不再是当前运行方案。
+spec 位于 packaging/LineDogPet.spec。只收集 src、assets 和角色运行所需知识资料，不打包用户配置、数据库、密钥、日志、测试集或旧服务器。
+
+构建自动调用 tests/exe_smoke.py，从无关目录、正常 TEMP/TMP 环境启动真实 GUI EXE，检查角色/GIF 图库、Qt、凭据后端、任务、计时、奖励、家园与探索。报告在 artifacts/tests/exe-report.json。
+
+```powershell
+.venv\Scripts\python.exe tests/exe_smoke.py artifacts/release/LineDogPet/LineDogPet.exe
+```
+
+## 数据与迁移
+
+新安装优先使用 %APPDATA%\LineDogPet，其次 %LOCALAPPDATA%\LineDogPet；两处都不可写时使用 EXE/项目同级 data/profile。已有 D:\LineDogPet 存档继续保留该位置。可通过 LINEDOG_DATA_DIR 指定独立存档，设置后不会读取其它配置或凭据回退。
+
+本机重构前的数据完整保留在 data/legacy，首次启动只补充复制目标缺失的文件，SQLite 使用 backup API 包含已提交 WAL，不复制旧 WAL/SHM。已存在的目标存档不会覆盖或自动合并。旧凭据读取保留兼容，不把 API 密钥写入 JSON。完整整理前备份在 artifacts/archive/before-layout.zip。
+
+迁移后自启命令使用新的 src/launch.py；需使用新入口启动一次，让原有自启配置同步。这里不修改 Windows 安全设置或强行替用户启用自启。
+
+当前功能不需要远程服务器或双人 WebSocket。旧文档的版本号目录和 dist-* 路径属于历史记录，新路径见 docs/PROJECT_LAYOUT.md。
+
+项目内 artifacts/release 下的 EXE 会通过项目标记识别仓库根目录，源码和 EXE 在本机数据目录回退时共用根目录 data/profile；单独复制出去的发布文件夹则使用自己的 data/profile。正常可写的 Windows 用户目录仍优先，复制分发不会携带开发者的私人存档。

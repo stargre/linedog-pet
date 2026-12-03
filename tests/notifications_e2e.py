@@ -6,7 +6,7 @@ import tempfile
 import time
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"LineDogPetv2.8.3"))
+sys.path.insert(0,str(ROOT/"src"))
 from PyQt6.QtCore import QEventLoop,QTimer,QProcess,Qt
 from PyQt6.QtGui import QPainter,QColor
 from PyQt6.QtWidgets import QApplication,QWidget,QVBoxLayout,QLabel
@@ -28,8 +28,8 @@ def wait(qapp,predicate,seconds=18):
 @unittest.skipUnless(os.name=="nt","Requires Windows")
 class LocalNotificationsE2E(unittest.TestCase):
     def test_native_unread_title_produces_pet_bubble_without_remote(self):
-        (ROOT/".test-artifacts").mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=ROOT/".test-artifacts",prefix="notification-e2e-") as temp:
+        (ROOT/"artifacts/tests").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ROOT/"artifacts/tests",prefix="notification-e2e-") as temp:
             os.environ["LINEDOG_DATA_DIR"]=temp
             qapp=QApplication.instance() or QApplication([])
             qapp.setQuitOnLastWindowClosed(False)

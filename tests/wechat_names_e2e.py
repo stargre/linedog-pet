@@ -51,9 +51,9 @@ class WechatNamesE2E(unittest.TestCase):
         qapp.setQuitOnLastWindowClosed(False)
         widget=MockWechat();widget.resize(850,660);widget.show()
         qapp.processEvents()
-        with tempfile.TemporaryDirectory(dir=ROOT/".test-artifacts",prefix="wechat-ocr-") as folder:
+        with tempfile.TemporaryDirectory(dir=ROOT/"artifacts/tests",prefix="wechat-ocr-") as folder:
             runner=Path(folder)/"runner.ps1"
-            source=ROOT/"LineDogPetv2.8.3/smartpet/notifications/wechat_names.ps1"
+            source=ROOT/"src/smartpet/notifications/wechat_names.ps1"
             runner.write_text("param([long]$handle)\n$ErrorActionPreference='Stop'\n[Console]::OutputEncoding=New-Object Text.UTF8Encoding($false)\n[Console]::InputEncoding=New-Object Text.UTF8Encoding($false)\n$config=@{wechat_names=$true}\n. '"+str(source)+"'\n"+r'''
 $windows=@(@{process='Weixin';title='微信';handle=[IntPtr]$handle})
 Update-WechatNames $windows

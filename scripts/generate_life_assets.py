@@ -5,7 +5,7 @@ import struct
 import wave
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / 'LineDogPetv2.8.3/resources'
+ROOT = Path(__file__).resolve().parents[1] / 'assets/resources'
 
 
 def write(path, obj):

@@ -1,4 +1,0 @@
-PyQt6
-requests
-jsonschema>=4.23,<5
-keyring>=25,<26

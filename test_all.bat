@@ -10,6 +10,8 @@ if not "%errorlevel%"=="0" exit /b 1
 if not "%errorlevel%"=="0" exit /b 1
 ".venv\Scripts\python.exe" tests\life_gui.py
 if not "%errorlevel%"=="0" exit /b 1
+".venv\Scripts\python.exe" tests\asset_gallery_smoke.py
+if not "%errorlevel%"=="0" exit /b 1
 ".venv\Scripts\python.exe" tests\notifications_e2e.py
 if not "%errorlevel%"=="0" exit /b 1
 ".venv\Scripts\python.exe" tests\wechat_names_e2e.py

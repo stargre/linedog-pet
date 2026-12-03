@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class FocusSmoke(unittest.TestCase):
     def test_full_flow(self):
-        artifacts = ROOT / ".test-artifacts"
+        artifacts = ROOT / "artifacts/tests"
         artifacts.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=artifacts, prefix="focus-") as profile:
             os.environ["LINEDOG_DATA_DIR"] = profile

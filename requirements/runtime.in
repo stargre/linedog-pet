@@ -1,0 +1,4 @@
+PyQt6>=6.6,<7
+requests>=2.31,<3
+jsonschema>=4.23,<5
+keyring>=25,<26

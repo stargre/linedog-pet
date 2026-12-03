@@ -12,7 +12,7 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "LineDogPetv2.8.3"))
+sys.path.insert(0, str(ROOT / "src"))
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 ERRORS = []
 
@@ -33,7 +33,7 @@ from smartpet.panels import SettingsDialog
 class MenuSmoke(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory(dir=ROOT / ".test-artifacts", prefix="menus-")
+        cls.tmp = tempfile.TemporaryDirectory(dir=ROOT / "artifacts/tests", prefix="menus-")
         os.environ["LINEDOG_DATA_DIR"] = cls.tmp.name
         cls.qapp = QApplication.instance() or QApplication([])
         cls.qapp.setQuitOnLastWindowClosed(False)
@@ -208,5 +208,5 @@ class MenuSmoke(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    (ROOT / ".test-artifacts").mkdir(exist_ok=True)
+    (ROOT / "artifacts/tests").mkdir(exist_ok=True)
     unittest.main(verbosity=2)

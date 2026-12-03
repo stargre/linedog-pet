@@ -16,8 +16,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class LifeGui(unittest.TestCase):
     def test_complete_flow_and_restart(self):
-        artifacts=ROOT/'.test-artifacts/v4';artifacts.mkdir(parents=True,exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=ROOT/'.test-artifacts',prefix='life-gui-') as profile:
+        artifacts=ROOT/'artifacts/tests/v4';artifacts.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ROOT/'artifacts/tests',prefix='life-gui-') as profile:
             os.environ['LINEDOG_DATA_DIR']=profile
             qapp=QApplication.instance() or QApplication([]);qapp.setQuitOnLastWindowClosed(False)
             for f in ('msyh.ttc','msyhbd.ttc','segoeui.ttf'):QFontDatabase.addApplicationFont('C:/Windows/Fonts/'+f)

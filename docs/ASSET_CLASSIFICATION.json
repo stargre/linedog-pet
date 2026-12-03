@@ -1,0 +1,236 @@
+{
+  "method": "视觉检查每张 GIF 的首、中、尾帧；疑似跨角色文件另查多个时间点。不重绘或裁剪原图。",
+  "total_gifs": 495,
+  "counts": {
+    "xiaobai": 243,
+    "xiaojimao": 137,
+    "shared": 115
+  },
+  "moves": [
+    {
+      "source": "xiaobai/deep/卷起来.gif",
+      "destination": "shared/deep/卷起来.gif",
+      "sha256": "95e3096e052c9b012aa8c3b04faafbc62419f3750e651507a2fa3f0a01fd584e"
+    },
+    {
+      "source": "xiaobai/idle/击掌_2.gif",
+      "destination": "shared/idle/击掌_2.gif",
+      "sha256": "8077b1b312cb9a13904ba55e43f4acf8a91882ddae4075c7db1a36a72515a3ac"
+    },
+    {
+      "source": "xiaobai/idle/啦啦啦_2.gif",
+      "destination": "shared/idle/啦啦啦_2.gif",
+      "sha256": "863a93e1b052fe3ba43ad78978b60818a83702cb8f74d5ee90a3f9409f57245a"
+    },
+    {
+      "source": "xiaobai/idle/心心送达.gif",
+      "destination": "shared/idle/心心送达.gif",
+      "sha256": "961943192fd58127d440b91e8706be77e0decc61a99ec85b2f9a46dea569a6dc"
+    },
+    {
+      "source": "xiaobai/pet/摸摸头_2.gif",
+      "destination": "shared/pet/摸摸头_2__from_xiaobai.gif",
+      "sha256": "5d8e3878ec1628582438bca83fe71e396e7c6a1e4d69bf03b42f35ae203e21e6"
+    },
+    {
+      "source": "xiaobai/pet/耶.gif",
+      "destination": "shared/pet/耶.gif",
+      "sha256": "c34a81a1702c95e7fecaa90ebc51649c4dcf0b661ce9ba47b5c75f2d7ba5eada"
+    },
+    {
+      "source": "xiaobai/pickup/抱住.gif",
+      "destination": "shared/pickup/抱住.gif",
+      "sha256": "5344eb9213be337eaf2b913d1d7b0604995c9e8f9ccf60e38a509e0246617958"
+    },
+    {
+      "source": "xiaobai/pickup/抱抱_10.gif",
+      "destination": "shared/pickup/抱抱_10.gif",
+      "sha256": "d131801960ddf416c46f08d46992aa291cce2af96c99aa5728da21b73012a419"
+    },
+    {
+      "source": "xiaobai/pickup/抱抱_2.gif",
+      "destination": "shared/pickup/抱抱_2.gif",
+      "sha256": "bef7c55dd5376059434d4542e914e2b339c922e0b8335c35e3e86918a7ed7d6a"
+    },
+    {
+      "source": "xiaobai/pickup/抱抱_3.gif",
+      "destination": "shared/pickup/抱抱_3.gif",
+      "sha256": "dead1dc11335771b9825927c436bfb6d57206380b110039a57c42b2ae719b06d"
+    },
+    {
+      "source": "xiaobai/pickup/抱抱_4.gif",
+      "destination": "shared/pickup/抱抱_4.gif",
+      "sha256": "5a877749ea85400e2537a7cd204de02a7e123bb277a29f9dfa6e4ce070b9f203"
+    },
+    {
+      "source": "xiaobai/pickup/抱抱_5.gif",
+      "destination": "shared/pickup/抱抱_5.gif",
+      "sha256": "3ddc864f5fac41851e537cf457261e0a9ddb60c471917a79f4ea86a55dc56df3"
+    },
+    {
+      "source": "xiaobai/pickup/抱抱_6.gif",
+      "destination": "shared/pickup/抱抱_6.gif",
+      "sha256": "87d896e15be41ca88ec5e0d8a4cfb34600dd10459eab039253fa7e3f0bd1a84c"
+    },
+    {
+      "source": "xiaobai/pickup/抱抱_7.gif",
+      "destination": "shared/pickup/抱抱_7.gif",
+      "sha256": "2b455a85f7d9af2999d85c9e55fb20a73bb0322c0d8c737bcbe9e0ea16472cc7"
+    },
+    {
+      "source": "xiaobai/pickup/抱抱_8.gif",
+      "destination": "shared/pickup/抱抱_8.gif",
+      "sha256": "326aec9797a7621901451408e69b07c8ae975db11f22d4d8eab8ee9aa87d6ead"
+    },
+    {
+      "source": "xiaobai/pickup/抱抱_9.gif",
+      "destination": "shared/pickup/抱抱_9.gif",
+      "sha256": "a461116ed3a70774a1d3421fd0ad60b69ad453dcd28db5b164a755c43c9ea3b3"
+    },
+    {
+      "source": "xiaobai/relax/趴趴_2.gif",
+      "destination": "shared/relax/趴趴_2__from_xiaobai.gif",
+      "sha256": "7d62f12b26271e6f12e5b73b26bcb3936769afcfeda51a7e01373c9eaeea3a57"
+    },
+    {
+      "source": "xiaobai/sleep/睡觉_2.gif",
+      "destination": "shared/sleep/睡觉_2.gif",
+      "sha256": "d404f3c99137ae6b004a66d7bd6c9dfe1702898613b86f25c87ff6b8367428a1"
+    },
+    {
+      "source": "xiaojimao/chase/玩游戏.gif",
+      "destination": "xiaobai/chase/玩游戏__from_xiaojimao.gif",
+      "sha256": "ddccac6e600da05983a1fda907e08c68efb1ed6b6733dfa10d2d5dfb7c6e3fe6"
+    },
+    {
+      "source": "xiaojimao/idle/击掌.gif",
+      "destination": "shared/idle/击掌.gif",
+      "sha256": "b9f01db2131a1f6e697708a261b8ee8cd5673559130bd537e63d9618bf975a76"
+    },
+    {
+      "source": "xiaojimao/idle/平静.gif",
+      "destination": "shared/idle/平静.gif",
+      "sha256": "63792add5c5bdc1b34f6a65556cc4fb54e0282cc5a2b5ef26d6b3fbc12cc917c"
+    },
+    {
+      "source": "xiaojimao/idle/送你心心_7.gif",
+      "destination": "shared/idle/送你心心_7.gif",
+      "sha256": "aa9372efe79e9737aa5ef77ab8abbd2b74563f44b1ae3138fa9218822c00add5"
+    },
+    {
+      "source": "xiaojimao/pet/贴贴.gif",
+      "destination": "shared/pet/贴贴__from_xiaojimao.gif",
+      "sha256": "0fe5d3f8f0aeab05ce666f36c7bc8e1886b53362eeacf245c9a715f1214643d1"
+    },
+    {
+      "source": "xiaojimao/pickup/抱住.gif",
+      "destination": "shared/pickup/抱住__from_xiaojimao.gif",
+      "sha256": "5344eb9213be337eaf2b913d1d7b0604995c9e8f9ccf60e38a509e0246617958"
+    },
+    {
+      "source": "xiaojimao/pickup/抱抱_10.gif",
+      "destination": "shared/pickup/抱抱_10__from_xiaojimao.gif",
+      "sha256": "d131801960ddf416c46f08d46992aa291cce2af96c99aa5728da21b73012a419"
+    },
+    {
+      "source": "xiaojimao/pickup/抱抱_2.gif",
+      "destination": "shared/pickup/抱抱_2__from_xiaojimao.gif",
+      "sha256": "bef7c55dd5376059434d4542e914e2b339c922e0b8335c35e3e86918a7ed7d6a"
+    },
+    {
+      "source": "xiaojimao/pickup/抱抱_3.gif",
+      "destination": "shared/pickup/抱抱_3__from_xiaojimao.gif",
+      "sha256": "dead1dc11335771b9825927c436bfb6d57206380b110039a57c42b2ae719b06d"
+    },
+    {
+      "source": "xiaojimao/pickup/抱抱_4.gif",
+      "destination": "shared/pickup/抱抱_4__from_xiaojimao.gif",
+      "sha256": "5a877749ea85400e2537a7cd204de02a7e123bb277a29f9dfa6e4ce070b9f203"
+    },
+    {
+      "source": "xiaojimao/pickup/抱抱_5.gif",
+      "destination": "shared/pickup/抱抱_5__from_xiaojimao.gif",
+      "sha256": "3ddc864f5fac41851e537cf457261e0a9ddb60c471917a79f4ea86a55dc56df3"
+    },
+    {
+      "source": "xiaojimao/pickup/抱抱_6.gif",
+      "destination": "shared/pickup/抱抱_6__from_xiaojimao.gif",
+      "sha256": "87d896e15be41ca88ec5e0d8a4cfb34600dd10459eab039253fa7e3f0bd1a84c"
+    },
+    {
+      "source": "xiaojimao/pickup/抱抱_7.gif",
+      "destination": "shared/pickup/抱抱_7__from_xiaojimao.gif",
+      "sha256": "2b455a85f7d9af2999d85c9e55fb20a73bb0322c0d8c737bcbe9e0ea16472cc7"
+    },
+    {
+      "source": "xiaojimao/pickup/抱抱_8.gif",
+      "destination": "shared/pickup/抱抱_8__from_xiaojimao.gif",
+      "sha256": "326aec9797a7621901451408e69b07c8ae975db11f22d4d8eab8ee9aa87d6ead"
+    },
+    {
+      "source": "xiaojimao/pickup/抱抱_9.gif",
+      "destination": "shared/pickup/抱抱_9__from_xiaojimao.gif",
+      "sha256": "a461116ed3a70774a1d3421fd0ad60b69ad453dcd28db5b164a755c43c9ea3b3"
+    },
+    {
+      "source": "xiaojimao/relax/瘫.gif",
+      "destination": "xiaobai/relax/瘫.gif",
+      "sha256": "05fa43994d79cb5c4ae07e422ef80d95156ef518863c193d0ef2c1f8ea4c3120"
+    },
+    {
+      "source": "xiaojimao/relax/趴趴_2.gif",
+      "destination": "shared/relax/趴趴_2__from_xiaojimao.gif",
+      "sha256": "7d62f12b26271e6f12e5b73b26bcb3936769afcfeda51a7e01373c9eaeea3a57"
+    },
+    {
+      "source": "xiaojimao/work/outwork3.gif",
+      "destination": "shared/work/outwork3.gif",
+      "sha256": "493dbe9ae4c62261e3c081959c9f5484e60ab24b1543c23bc273e56971412d97"
+    },
+    {
+      "source": "shared/chase/来了_5.gif",
+      "destination": "xiaobai/chase/来了_5.gif",
+      "sha256": "0825521a3e2a66fc008865f02e6aa6f144c3d16d7c94de3058e076ce3ed3f2ca"
+    },
+    {
+      "source": "shared/chase/来了_7.gif",
+      "destination": "xiaojimao/chase/来了_7.gif",
+      "sha256": "e045abf457b8dcb2fb1951861b1f308862d20fc7949030bde6cdfbf9f0f34660"
+    },
+    {
+      "source": "shared/chase/狂奔.gif",
+      "destination": "xiaojimao/chase/狂奔.gif",
+      "sha256": "cac16a2654234194c2e3b64bc3a83e7cb7469d57770c8d93fef272eef3b87337"
+    },
+    {
+      "source": "shared/eat/要饭.gif",
+      "destination": "xiaobai/eat/要饭.gif",
+      "sha256": "f41398f478f43e88bf158b6f0b25758eb0fdee85eb514c5d03c0e93ebab73e03"
+    },
+    {
+      "source": "shared/hop/挥手.gif",
+      "destination": "xiaobai/hop/挥手__from_shared.gif",
+      "sha256": "dbe7adb7be9b410f36b0372af623a646b8d58ee5c1a7711a8bb75927c48ae956"
+    },
+    {
+      "source": "shared/hop/挥手_2.gif",
+      "destination": "xiaojimao/hop/挥手_2__from_shared.gif",
+      "sha256": "ee0fa26d68670393e1fc26dda3efd609803304ef8468f43b27d0a62a8691413c"
+    },
+    {
+      "source": "shared/hop/挥手_5.gif",
+      "destination": "xiaobai/hop/挥手_5__from_shared.gif",
+      "sha256": "5050a872a70e64ba3cfd81727fdbb3213751ef35e58b76840c2fbdefc8b87b01"
+    },
+    {
+      "source": "shared/hop/挥手_6.gif",
+      "destination": "xiaojimao/hop/挥手_6__from_shared.gif",
+      "sha256": "5673d5fb95227c23cde6bd30ac0ffec53930fa736ba75485cea440cdab81cf55"
+    },
+    {
+      "source": "shared/relax/瘫.gif",
+      "destination": "xiaobai/relax/瘫__from_shared.gif",
+      "sha256": "05fa43994d79cb5c4ae07e422ef80d95156ef518863c193d0ef2c1f8ea4c3120"
+    }
+  ]
+}

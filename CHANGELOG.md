@@ -1,5 +1,20 @@
 # 版本记录
 
+## 目录组织与首次启动 — 2026-12-03
+
+- 分离 src 代码、assets 素材、requirements 依赖、packaging 打包、artifacts 生成文件和 data 本机存档；保护已有未提交的 GIF 整理与人格接入。
+- 新增根目录 run.py、start.bat 和 setup.bat；普通用户安装 Python 3.12 后首次启动自动建立环境并安装运行依赖。
+- 兼容原存档及 Windows 凭据；不可写目录采用明确数据回退，SQLite 迁移包含已提交 WAL，原件与已有目标均保留。
+- EXE 改用完整目录替换并归档旧版，统一新输出 artifacts/release/LineDogPet。实际验证结果见 docs/PROJECT_LAYOUT.md。
+
+## GIF 分类与图片库 — 2026-12-03
+
+- 按首、中、尾帧及疑似跨角色动画的多个时间点复核当前 495 张 GIF，调整 45 个归类位置；原字节与总数保留，逐文件变动与 SHA-256 见 docs/ASSET_CLASSIFICATION.json。
+- 单狗日常与动作缺失回退严格限定本角色；取消随机混入双狗。双狗模式只用同框池，抱起、画圈、追逐保留明确的双狗特殊互动。
+- 每个动作池轮转耗尽后再洗牌，避免相邻重复；自定义角色不再被全局招牌动作覆盖。
+- 新增设置中的 GIF 图片库，按角色和动作筛选缩略图，单个动画实时预览，并支持刷新当前目录中的新增 GIF。
+- 新版使用独立 dist-characters 文件夹，保留旧版产物和用户存档。
+
 ## V4.0 角色知识接入 — 2026-12-02
 
 - 基于 dc35ab7 原始知识库，新增 CharacterManager、LorebookRetriever、FewShotRetriever 和统一 PromptBuilder；原始资料不改写，评测集不进入运行时。
